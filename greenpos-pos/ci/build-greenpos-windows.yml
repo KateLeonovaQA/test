@@ -1,0 +1,59 @@
+name: Build GreenPOS (Windows)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "greenpos-pos/**"
+      - ".github/workflows/build-greenpos-windows.yml"
+  pull_request:
+    paths:
+      - "greenpos-pos/**"
+      - ".github/workflows/build-greenpos-windows.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build GreenPOS.exe
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: greenpos-pos
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: greenpos-pos/requirements*.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build GreenPOS.exe
+        run: pyinstaller --noconfirm greenpos.spec
+
+      - name: Smoke test the executable
+        shell: pwsh
+        run: |
+          if (-not (Test-Path dist\GreenPOS.exe)) { throw "GreenPOS.exe was not produced" }
+          $out = & dist\GreenPOS.exe --version
+          Write-Host $out
+          if ($out -notmatch "GREENPOS") { throw "unexpected --version output: $out" }
+
+      - name: Upload GreenPOS.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: GreenPOS-windows-x64
+          path: greenpos-pos/dist/GreenPOS.exe
+          if-no-files-found: error
