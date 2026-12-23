@@ -1,0 +1,6 @@
+# Runtime dependencies for GREENPOS.
+#
+# Everything else the application uses (sqlite3, curses, winsound, os.startfile)
+# ships with the Python standard library.  The one exception is curses, which is
+# Unix-only in CPython - windows-curses provides the same module on Windows.
+windows-curses>=2.3.1 ; sys_platform == "win32"

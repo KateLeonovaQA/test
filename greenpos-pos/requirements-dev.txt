@@ -1,0 +1,6 @@
+# Extra tools used for building the .exe and for QA screenshots.
+-r requirements.txt
+
+pyinstaller>=6.3
+pyte>=0.8.1      # terminal emulator used by tools/render_screens.py
+pillow>=10.0     # PNG rendering for the same tool

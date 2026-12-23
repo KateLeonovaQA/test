@@ -1,0 +1,405 @@
+===== 01-boot =====
+
+  GREENPOS BIOS v1.0.0   (C) ACME DATA SYSTEMS
+
+  CPU .............. 80286 @ 12 MHZ
+  MEMORY TEST ...... 640K OK
+  DETECTING CASH DRAWER ........... OK
+  DETECTING RECEIPT PRINTER ....... OK
+  DETECTING BARCODE SCANNER ....... OK
+  MOUNTING DATABASE ............... OK
+  LOADING PRODUCT FILE ............ OK
+
+  STARTING GREENPOS...
+                 ███  ████  █████ █████ █   █ ████   ███   ████
+                █   █ █   █ █     █     ██  █ █   █ █   █ █
+                █     ████  ████  ████  █ █ █ ████  █   █  ███
+                █ ███ █ █   █     █     █  ██ █     █   █     █
+                 ███  █  ██ █████ █████ █   █ █      ███  ████
+
+                           POINT OF SALE SYSTEM  v1.0
+                  --------------------------------------------
+
+                           PRESS ANY KEY TO CONTINUE
+
+                        640K RAM OK  /  28 ITEMS LOADED
+
+
+===== 02-login =====
+┌─ OPERATOR LOGIN ────────────────────────────────────────── 2026-12-23 22:27 ─┐
+│                ███  ████  █████ █████ █   █ ████   ███   ████                │
+│               █   █ █   █ █     █     ██  █ █   █ █   █ █                    │
+│               █     ████  ████  ████  █ █ █ ████  █   █  ███                 │
+│               █ ███ █ █   █     █     █  ██ █     █   █     █                │
+│                ███  █  ██ █████ █████ █   █ █      ███  ████                 │
+│                                                                              │
+│                          POINT OF SALE SYSTEM  v1.0                          │
+│                                                                              │
+│           ┌─ CASHIER LOGIN ──────────────────────────────────────┐           │
+│           │                                                      │           │
+│           │  OPERATORS ON FILE: MANAGER  ALICE  BOB              │           │
+│           │                                                      │           │
+│           │  ENTER YOUR PIN:   [          ]                      │           │
+│           │                                                      │           │
+│           │  PIN IS 4-8 DIGITS                                   │           │
+│           │  DEFAULT: MANAGER 1234 / ALICE 1111                  │           │
+│           └──────────────────────────────────────────────────────┘           │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+└─ ENTER LOGIN ─ ESC EXIT ─────────────────────────────────────────────────────┘
+
+===== 03-menu =====
+┌─ MAIN MENU ─────────────────────────────────────────────── 2026-12-23 22:27 ─┐
+│    ███  ████  █████ █████ █   █ ████   ███   ████                            │
+│   █   █ █   █ █     █     ██  █ █   █ █   █ █                                │
+│   █     ████  ████  ████  █ █ █ ████  █   █  ███                             │
+│   █ ███ █ █   █     █     █  ██ █     █   █     █                            │
+│    ███  █  ██ █████ █████ █   █ █      ███  ████                             │
+│                                                                              │
+│   POINT OF SALE SYSTEM  v1.0                                                 │
+│                                                                              │
+│   STORE: ACME CORNER MARKET                OPERATOR: MANAGER (MANAGER)       │
+│   REGISTER: REG 01                                                           │
+│                                                                              │
+│   ┌─ COMMAND MENU ─────────────────────────────┐                             │
+│   │ 1  REGISTER / NEW SALE                     │                             │
+│   │ 2  PRODUCT FILE                            │                             │
+│   │ 3  REPORTS                                 │                             │
+│   │ 4  SETTINGS                                │                             │
+│   │ 5  HELP / KEY REFERENCE                    │                             │
+│   │ 6  LOG OUT                                 │                             │
+│   │ 7  EXIT TO DOS                             │                             │
+│   └────────────────────────────────────────────┘                             │
+│   TODAY  2026-12-23                                                          │
+│   TICKETS: 0     SALES: $0.00         TAX: $0.00                             │
+│  WELCOME MANAGER (MANAGER)                                                   │
+└─ UP/DOWN SELECT ─ ENTER OPEN ─ 1-7 QUICK ─ ESC LOG OUT ──────────────────────┘
+
+===== 04-register =====
+┌─ REGISTER ──────────────────────────────────────────────── 2026-12-23 22:27 ─┐
+│STORE: ACME CORNER MARKET              CASHIER: MANAGER                REG 01 │
+│──────────────────────────────────────────────────────────────────────────────│
+│SCAN/SKU: [                    ]  QTY:  1                            TAX 8.25%│
+│──────────────────────────────────────────────────────────────────────────────│
+│ #  SKU      DESCRIPTION                 QTY     PRICE     AMOUNT             │
+│──────────────────────────────────────────────────────────────────────────────│
+│  1  1001     MILK 1L WHOLE                 1     $3.49      $3.49            │
+│  2  1006     BANANAS 1KG                   3     $1.29      $3.87            │
+│  3  1022     CHOCOLATE BAR 100G            1     $1.99      $1.99            │
+│  4  1019     COLA 2L                       1     $2.49      $2.49            │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│──────────────────────────────────────────────────────────────────────────────│
+│ITEMS: 6      SUBTOTAL:     $11.84      TAX:    $0.66     TOTAL:      $12.50  │
+│ ADDED 1 x COLA 2L @ $2.49                                                    │
+│                                                                              │
+│                                                                              │
+└─ F2 FIND ─ F3 VOID ─ F4 QTY ─ F5 CLEAR ─ F6 REPEAT ─ F9 PAY ─ F10 MENU ──────┘
+
+===== 05-lookup =====
+┌─ ITEM LOOKUP ───────────────────────────────────────────── 2026-12-23 22:27 ─┐
+│SEARCH: [ch                              ] 3 ITEMS                            │
+│──────────────────────────────────────────────────────────────────────────────│
+│SKU      DESCRIPTION                  DEPT             PRICE  STOCK           │
+│──────────────────────────────────────────────────────────────────────────────│
+│ 1005     CHEDDAR CHEESE 200G          DAIRY            $5.49     15          │
+│ 1022     CHOCOLATE BAR 100G           SNACKS           $1.99     60          │
+│ 1021     POTATO CHIPS 150G            SNACKS           $2.99     42          │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+└─ TYPE SEARCH ─ UP/DOWN MOVE ─ ENTER SELECT ─ ESC CANCEL ─────────────────────┘
+
+===== 06-payment =====
+┌─ PAYMENT ───────────────────────────────────────────────── 2026-12-23 22:27 ─┐
+│                                                                              │
+│          ┌─ TENDER ───────────────────────────────────────────────┐          │
+│          │                                                        │          │
+│          │   TOTAL DUE                                   $12.50   │          │
+│          │   ITEMS: 6   SUBTOTAL: $11.84   TAX: $0.66             │          │
+│          │                                                        │          │
+│          │────────────────────────────────────────────────────────│          │
+│          │   PAYMENT METHOD:    CASH   CARD   CHECK               │          │
+│          │                                                        │          │
+│          │   CASH TENDERED:  [50        ]                         │          │
+│          │   CHANGE DUE:           $37.50                         │          │
+│          │                                                        │          │
+│          │────────────────────────────────────────────────────────│          │
+│          │   LEFT/RIGHT = METHOD   TYPE AMOUNT   ENTER = COMPLETE │          │
+│          │                                                        │          │
+│          └────────────────────────────────────────────────────────┘          │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+└─ F1 EXACT ─ F2 $20 ─ F3 $50 ─ F4 $100 ─ ENTER COMPLETE ─ ESC CANCEL ─────────┘
+
+===== 07-receipt =====
+┌─ RECEIPT ───────────────────────────────────────────────── 2026-12-23 22:27 ─┐
+│                ┌─ RECEIPT R000001 ──────────────────────────┐                │
+│                │             ACME CORNER MARKET             │                │
+│                │               12 HIGH STREET               │                │
+│                │                SPRINGFIELD                 │                │
+│                │               (555) 010-2030               │                │
+│                │  ========================================  │                │
+│                │  RECEIPT R000001                    22:27  │                │
+│                │  DATE 2026-12-23                   REG 01  │                │
+│                │  CASHIER MANAGER                           │                │
+│                │  ----------------------------------------  │                │
+│                │  QTY DESCRIPTION           PRICE   AMOUNT  │                │
+│                │  ----------------------------------------  │                │
+│                │    1 MILK 1L WHOLE          3.49     3.49  │                │
+│                │    3 BANANAS 1KG            1.29     3.87  │                │
+│                │      @ 1.29 EACH                           │                │
+│                │    1 CHOCOLATE BAR 100G     1.99     1.99  │                │
+│                │    1 COLA 2L                2.49     2.49  │                │
+│                │  ----------------------------------------  │                │
+│                │  ITEMS SOLD: 6                             │                │
+│                │  SUBTOTAL                           11.84  │                │
+│                │  TAX 8.25%                           0.66  │                │
+│                └────────────────────────── LINES 1-20 OF 30 ┘                │
+│                                                                              │
+└─ P PRINT ─ E OPEN FILE ─ UP/DOWN SCROLL ─ ENTER NEW SALE ─ ESC BACK ─────────┘
+
+===== 08-products =====
+┌─ PRODUCT FILE ──────────────────────────────────────────── 2026-12-23 22:27 ─┐
+│SEARCH: [                          ]  28 ITEMS                                │
+│──────────────────────────────────────────────────────────────────────────────│
+│SKU      DESCRIPTION                  DEPT             PRICE  TAX  STOCK      │
+│──────────────────────────────────────────────────────────────────────────────│
+│ 1007     APPLES GALA 1KG              PRODUCE          $2.99    N     40     │
+│ 1006     BANANAS 1KG                  PRODUCE          $1.29    N     57     │
+│ 1027     BATTERIES AA 4PK             HOUSEHOLD        $5.99    Y     14     │
+│ 1002     BREAD WHITE LOAF             BAKERY           $2.49    Y     30     │
+│ 1004     BUTTER 250G                  DAIRY            $3.99    Y     18     │
+│ 1017     CEREAL CORN FLAKES 500G      GROCERY          $4.79    Y     16     │
+│ 1005     CHEDDAR CHEESE 200G          DAIRY            $5.49    Y     15     │
+│ 1022     CHOCOLATE BAR 100G           SNACKS           $1.99    Y     59     │
+│ 1010     COFFEE GROUND 250G           GROCERY          $6.99    Y     20     │
+│ 1019     COLA 2L                      BEVERAGES        $2.49    Y     49     │
+│ 1023     COOKIES 200G                 SNACKS           $2.59    Y     33     │
+│ 1024     DISH SOAP 500ML              HOUSEHOLD        $3.49    Y     20     │
+│ 1003     EGGS 12CT LARGE              DAIRY            $4.29    Y     24     │
+│ 1013     FLOUR PLAIN 1KG              GROCERY          $1.79    Y     30     │
+│ 1001     MILK 1L WHOLE                DAIRY            $3.49    Y     47     │
+│ 1028     NEWSPAPER DAILY              OTHER            $1.50    N     99     │
+│──────────────────────────────────────────────────────────────────────────────│
+│BARCODE: 0012345678967      DEPT: PRODUCE      STOCK: 40    NON-TAXABLE       │
+│                                                                              │
+└─ F2 NEW ─ ENTER EDIT ─ F4 DELETE ─ F5 EXPORT CSV ─ ESC BACK ─────────────────┘
+
+===== 08b-product-edit =====
+┌─ PRODUCT - EDIT 1007 ───────────────────────────────────── 2026-12-23 22:27 ─┐
+│      ┌─ PRODUCT - EDIT 1007 ──────────────────────────────────────────┐      │
+│      │  FILL IN THE PRODUCT DETAILS. TAB MOVES BETWEEN FIELDS.        │      │
+│      │                                                                │      │
+│      │  SKU            [1007          ]                               │      │
+│      │  BARCODE         0012345678967                                 │      │
+│      │  DESCRIPTION     APPLES GALA 1KG                               │      │
+│      │  DEPARTMENT      PRODUCE                                       │      │
+│      │  PRICE           2.99                                          │      │
+│      │  TAXABLE        [ ] NO                                         │      │
+│      │  STOCK ON HAND   40                                            │      │
+│      │                                                                │      │
+│      │                                                                │      │
+│      │  UNIQUE PRODUCT CODE - REQUIRED                                │      │
+│      └────────────────────────────────────────────────────────────────┘      │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+└─ TAB NEXT ─ SPACE TOGGLE ─ F10 SAVE ─ ESC CANCEL ────────────────────────────┘
+
+===== 09-reports-menu =====
+┌─ REPORTS ───────────────────────────────────────────────── 2026-12-23 22:27 ─┐
+│BUSINESS DAY:  [ 2026-12-23 ]                                                 │
+│                                                                              │
+│              ┌─ SELECT REPORT ────────────────────────────────┐              │
+│              │ 1  X REPORT  - SALES SNAPSHOT                  │              │
+│              │ 2  Z REPORT  - END OF DAY CLOSE                │              │
+│              │ 3  SALES JOURNAL                               │              │
+│              │ 4  TOP SELLING ITEMS                           │              │
+│              │ 5  HOURLY SALES                                │              │
+│              │ 6  SALES BY DAY  - LAST 7 DAYS                 │              │
+│              │ 7  PICK A BUSINESS DAY...                      │              │
+│              └────────────────────────────────────────────────┘              │
+│                                                                              │
+│                                                                              │
+│   TICKETS: 1       SALES: $12.50       TAX: $0.66                            │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+└─ UP/DOWN SELECT ─ ENTER RUN ─ ESC BACK ──────────────────────────────────────┘
+
+===== 10-x-report =====
+┌─ X REPORT 2026-12-23 ───────────────────────────────────── 2026-12-23 22:27 ─┐
+│==============================================================                │
+│                      ACME CORNER MARKET                                      │
+│                  X REPORT - SALES SNAPSHOT                                   │
+│                   BUSINESS DAY 2026-12-23                                    │
+│==============================================================                │
+│TICKETS                                                      1                │
+│ITEMS SOLD                                                   6                │
+│GROSS SALES                                             $11.84                │
+│TAX COLLECTED                                            $0.66                │
+│TOTAL TAKINGS                                           $12.50                │
+│AVERAGE TICKET                                          $12.50                │
+│--------------------------------------------------------------                │
+│PAYMENT MIX                                                                   │
+│  CASH          1 TICKETS                               $12.50                │
+│--------------------------------------------------------------                │
+│VOIDED TICKETS                                        0  $0.00                │
+│FIRST SALE                                            22:27:43                │
+│LAST SALE                                             22:27:43                │
+│==============================================================                │
+│                 PRINTED 2026-12-23 22:27:47                                  │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+└─ UP/DOWN SCROLL ─ P PRINT ─ ESC BACK ────────────────────────────────────────┘
+
+===== 11-z-report =====
+┌─ Z REPORT 2026-12-23 ───────────────────────────────────── 2026-12-23 22:27 ─┐
+│==============================================================                │
+│                      ACME CORNER MARKET                                      │
+│                 Z REPORT - END OF DAY CLOSE                                  │
+│                   BUSINESS DAY 2026-12-23                                    │
+│==============================================================                │
+│TICKETS                                                      1                │
+│ITEMS SOLD                                                   6                │
+│GROSS SALES                                             $11.84                │
+│TAX COLLECTED                                            $0.66                │
+│TOTAL TAKINGS                                           $12.50                │
+│AVERAGE TICKET                                          $12.50                │
+│--------------------------------------------------------------                │
+│PAYMENT MIX                                                                   │
+│  CASH          1 TICKETS                               $12.50                │
+│--------------------------------------------------------------                │
+│VOIDED TICKETS                                        0  $0.00                │
+│FIRST SALE                                            22:27:43                │
+│LAST SALE                                             22:27:43                │
+│--------------------------------------------------------------                │
+│TICKET LOG                                                                    │
+│  R000001 22:27 MANAGER    CASH                          12.50                │
+│==============================================================                │
+│                                                                    1   0%    │
+└─ UP/DOWN SCROLL ─ P PRINT ─ ESC BACK ────────────────────────────────────────┘
+
+===== 12-settings =====
+┌─ SETTINGS ──────────────────────────────────────────────── 2026-12-23 22:27 ─┐
+│                                                                              │
+│                 ┌─ CONFIGURATION ──────────────────────────┐                 │
+│                 │ 1  STORE DETAILS                         │                 │
+│                 │ 2  TAX & CURRENCY                        │                 │
+│                 │ 3  RECEIPT OPTIONS                       │                 │
+│                 │ 4  SYSTEM OPTIONS                        │                 │
+│                 │ 5  OPERATORS / PINs                      │                 │
+│                 └──────────────────────────────────────────┘                 │
+│                                                                              │
+│                                                                              │
+│   STORE: ACME CORNER MARKET                                                  │
+│   TAX RATE: 8.25%    CURRENCY: $    REGISTER: REG 01                         │
+│   DATA FILE: /tmp/greenpos-shots/greenpos.db                                 │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+└─ UP/DOWN SELECT ─ ENTER OPEN ─ ESC BACK ─────────────────────────────────────┘
+
+===== 12b-store-details =====
+┌─ STORE DETAILS ─────────────────────────────────────────── 2026-12-23 22:27 ─┐
+│      ┌─ STORE DETAILS ────────────────────────────────────────────────┐      │
+│      │  PRINTED AT THE TOP OF EVERY RECEIPT.                          │      │
+│      │                                                                │      │
+│      │  STORE NAME     [ACME CORNER MARKET              ]             │      │
+│      │  ADDRESS         12 HIGH STREET                                │      │
+│      │  CITY            SPRINGFIELD                                   │      │
+│      │  PHONE           (555) 010-2030                                │      │
+│      │  REGISTER NAME   REG 01                                        │      │
+│      │                                                                │      │
+│      │                                                                │      │
+│      │                                                                │      │
+│      └────────────────────────────────────────────────────────────────┘      │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+└─ TAB NEXT ─ SPACE TOGGLE ─ F10 SAVE ─ ESC CANCEL ────────────────────────────┘
+
+===== 13-help =====
+┌─ HELP ──────────────────────────────────────────────────── 2026-12-23 22:27 ─┐
+│==============================================================                │
+│               GREENPOS v1.0.0 - KEY REFERENCE                                │
+│==============================================================                │
+│                                                                              │
+│REGISTER SCREEN                                                               │
+│  TYPE CODE + ENTER    Scan or type a barcode / SKU, then ENTER               │
+│  3*1001               Add 3 units of SKU 1001 in one go                      │
+│  TAB                  Move between the SCAN and QTY fields                   │
+│  F2                   Item lookup (search by description)                    │
+│  F3                   Void the selected line                                 │
+│  F4                   Change the quantity of the selected line               │
+│  F5                   Clear the whole ticket                                 │
+│  F6                   Repeat the last item                                   │
+│  F9                   Go to payment                                          │
+│  F10                  Back to the main menu                                  │
+│  UP / DOWN            Move the line selection                                │
+│  ESC                  Clear input / abandon the ticket                       │
+│                                                                              │
+│PAYMENT SCREEN                                                                │
+│  LEFT / RIGHT         Choose CASH, CARD or CHECK                             │
+│  F1                   Exact amount                                           │
+│  F2 / F3 / F4         $20 / $50 / $100                                       │
+│                                                                    1   0%    │
+└─ UP/DOWN SCROLL ─ P PRINT ─ ESC BACK ────────────────────────────────────────┘
+
