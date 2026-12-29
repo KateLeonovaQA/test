@@ -1,0 +1,8 @@
+node_modules/
+.tmp/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+mobile/android/
+mobile/ios/
+*.log
+.DS_Store

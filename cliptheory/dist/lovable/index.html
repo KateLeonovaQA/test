@@ -1,0 +1,3437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07070d">
+<title>Clip Theory — clip, caption and publish, entirely on your device</title>
+<meta name="description" content="Clip Theory turns long videos into ready-to-post vertical clips with animated captions, auto-reframe and one-click publishing to TikTok, Instagram, Facebook, YouTube, X and LinkedIn. Everything runs in your browser — nothing is uploaded.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c5cff'/%3E%3Ctext x='16' y='23' font-size='17' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%2308080f'%3E%E2%9C%82%3C/text%3E%3C/svg%3E">
+<style>
+/* Clip Theory — design system */
+:root {
+  --bg: #07070d;
+  --bg-2: #0b0b14;
+  --panel: rgba(255, 255, 255, 0.038);
+  --panel-2: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #e9eaf2;
+  --muted: #8b8fa6;
+  --dim: #5f6379;
+  --accent: #7c5cff;
+  --accent-2: #22d3ee;
+  --good: #34d399;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  --grad: linear-gradient(120deg, #7c5cff 0%, #a78bfa 45%, #22d3ee 100%);
+  --font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+  background-image:
+    radial-gradient(900px 500px at 12% -8%, rgba(124, 92, 255, 0.20), transparent 60%),
+    radial-gradient(800px 460px at 92% 4%, rgba(34, 211, 238, 0.14), transparent 62%),
+    radial-gradient(700px 700px at 50% 120%, rgba(124, 92, 255, 0.10), transparent 60%);
+  background-attachment: fixed;
+}
+
+.hidden { display: none !important; }
+
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--accent-2); text-decoration: none; }
+
+/* ---------------------------------------------------------------- topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 26px;
+  backdrop-filter: blur(18px) saturate(140%);
+  background: rgba(7, 7, 13, 0.72);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.02em; font-size: 17px; }
+.brand-mark {
+  width: 26px; height: 26px; border-radius: 8px; background: var(--grad);
+  display: grid; place-items: center; font-size: 13px; color: #08080f; font-weight: 900;
+  box-shadow: 0 0 22px rgba(124, 92, 255, 0.55);
+}
+.brand small { font-weight: 600; color: var(--dim); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+.nav { display: flex; gap: 6px; margin-left: 12px; }
+.nav button {
+  background: transparent; border: 0; color: var(--muted); font-size: 13.5px; font-weight: 600;
+  padding: 8px 12px; border-radius: 9px; transition: 0.16s;
+}
+.nav button:hover { color: var(--text); background: var(--panel); }
+.nav button.active { color: var(--text); background: var(--panel-2); }
+
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+
+.plan-pill {
+  display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700;
+  padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--panel); color: var(--muted);
+}
+.plan-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); }
+.plan-pill.paid { color: #d9d2ff; border-color: rgba(124, 92, 255, 0.45); background: rgba(124, 92, 255, 0.14); }
+.plan-pill.paid .dot { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+
+/* ---------------------------------------------------------------- buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 11px; border: 1px solid var(--border); background: var(--panel);
+  color: var(--text); font-weight: 650; font-size: 13.5px; padding: 10px 15px;
+  transition: transform 0.12s ease, background 0.16s, border-color 0.16s, box-shadow 0.16s;
+}
+.btn:hover { background: var(--panel-2); border-color: var(--border-strong); }
+.btn:active { transform: translateY(1px) scale(0.99); }
+.btn:disabled { opacity: 0.42; cursor: not-allowed; }
+.btn.primary {
+  background: var(--grad); border: 0; color: #08080f; font-weight: 800;
+  box-shadow: 0 10px 30px rgba(124, 92, 255, 0.35);
+}
+.btn.primary:hover { box-shadow: 0 14px 38px rgba(124, 92, 255, 0.48); }
+.btn.ghost { background: transparent; }
+.btn.sm { padding: 7px 11px; font-size: 12.5px; border-radius: 9px; }
+.btn.danger { color: #ffb4b4; border-color: rgba(248, 113, 113, 0.3); }
+.btn.icon { padding: 9px; width: 36px; height: 36px; }
+
+/* ---------------------------------------------------------------- layout */
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 26px; }
+
+/* ---------------------------------------------------------------- landing */
+.hero { padding: 84px 0 46px; text-align: center; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: #c9c2ff;
+  background: rgba(124, 92, 255, 0.13); border: 1px solid rgba(124, 92, 255, 0.3);
+  padding: 7px 14px; border-radius: 999px;
+}
+.hero h1 {
+  font-size: clamp(38px, 6.4vw, 74px); line-height: 1.02; letter-spacing: -0.045em;
+  margin: 22px 0 18px; font-weight: 850;
+}
+.hero h1 .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p.lead {
+  max-width: 660px; margin: 0 auto; color: var(--muted); font-size: 17.5px; line-height: 1.6;
+}
+.hero-cta { display: flex; gap: 12px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
+
+.dropzone {
+  margin: 46px auto 0; max-width: 820px; border-radius: 22px; padding: 42px 30px;
+  border: 1.5px dashed rgba(124, 92, 255, 0.42);
+  background: linear-gradient(180deg, rgba(124, 92, 255, 0.09), rgba(34, 211, 238, 0.04));
+  transition: 0.2s; text-align: center;
+}
+.dropzone.drag { border-color: var(--accent-2); background: rgba(34, 211, 238, 0.1); transform: scale(1.01); }
+.dropzone h3 { margin: 0 0 6px; font-size: 19px; letter-spacing: -0.02em; }
+.dropzone p { margin: 0 0 18px; color: var(--muted); font-size: 13.5px; }
+.dz-icon { font-size: 30px; margin-bottom: 8px; }
+
+.trust-row { display: flex; gap: 26px; justify-content: center; flex-wrap: wrap; margin-top: 30px; color: var(--dim); font-size: 12.5px; font-weight: 600; }
+.trust-row span { display: inline-flex; align-items: center; gap: 7px; }
+
+/* feature grid */
+.section { padding: 62px 0; }
+.section-head { text-align: center; margin-bottom: 34px; }
+.section-head h2 { font-size: clamp(26px, 3.4vw, 40px); letter-spacing: -0.035em; margin: 0 0 10px; }
+.section-head p { color: var(--muted); max-width: 620px; margin: 0 auto; font-size: 15px; line-height: 1.6; }
+
+.grid { display: grid; gap: 16px; }
+.grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+.card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px; transition: 0.18s;
+}
+.card:hover { border-color: var(--border-strong); background: var(--panel-2); transform: translateY(-2px); }
+.card h4 { margin: 0 0 7px; font-size: 15px; letter-spacing: -0.01em; }
+.card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.card .ico { font-size: 20px; margin-bottom: 10px; display: block; }
+.card .tag {
+  display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  color: #b9aeff; background: rgba(124, 92, 255, 0.15); border: 1px solid rgba(124, 92, 255, 0.3);
+  padding: 3px 8px; border-radius: 999px; margin-bottom: 10px;
+}
+
+/* ---------------------------------------------------------------- pricing */
+.pricing-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
+.price-card {
+  position: relative; background: var(--panel); border: 1px solid var(--border);
+  border-radius: 18px; padding: 24px 20px; display: flex; flex-direction: column;
+}
+.price-card.featured {
+  border-color: rgba(124, 92, 255, 0.55);
+  background: linear-gradient(180deg, rgba(124, 92, 255, 0.13), rgba(124, 92, 255, 0.03));
+  box-shadow: 0 20px 60px rgba(124, 92, 255, 0.22);
+}
+.price-card .badge {
+  position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+  background: var(--grad); color: #08080f; font-size: 10.5px; font-weight: 850;
+  letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 11px; border-radius: 999px;
+}
+.price-card h3 { margin: 0 0 4px; font-size: 16px; }
+.price-card .blurb { color: var(--muted); font-size: 12.5px; margin-bottom: 16px; min-height: 34px; }
+.price { display: flex; align-items: baseline; gap: 4px; margin-bottom: 2px; }
+.price .amt { font-size: 34px; font-weight: 850; letter-spacing: -0.04em; }
+.price .per { color: var(--muted); font-size: 12.5px; font-weight: 600; }
+.price-alt { color: var(--dim); font-size: 12px; margin-bottom: 18px; min-height: 18px; }
+.price-card ul { list-style: none; padding: 0; margin: 0 0 20px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+.price-card li { font-size: 12.8px; color: #c8cbdb; display: flex; gap: 8px; line-height: 1.4; }
+.price-card li::before { content: '✓'; color: var(--good); font-weight: 800; flex: none; }
+
+.fee-note {
+  margin-top: 22px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025); color: var(--muted); font-size: 12.5px; line-height: 1.6;
+}
+
+/* ---------------------------------------------------------------- editor */
+.editor-shell { padding: 18px 0 40px; }
+
+.editor-grid {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr) 300px;
+  gap: 14px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden;
+}
+.panel-head {
+  display: flex; align-items: center; gap: 8px; padding: 11px 13px;
+  border-bottom: 1px solid var(--border); font-size: 11.5px; font-weight: 800;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim);
+}
+.panel-body { padding: 12px; }
+
+/* media bin */
+.bin-list { display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; }
+.bin-item {
+  display: flex; gap: 9px; align-items: center; padding: 8px; border-radius: 10px;
+  border: 1px solid var(--border); background: rgba(255, 255, 255, 0.02); cursor: pointer;
+  transition: 0.15s;
+}
+.bin-item:hover { border-color: var(--border-strong); background: var(--panel-2); }
+.bin-thumb { width: 44px; height: 30px; border-radius: 6px; background: #15151f; object-fit: cover; flex: none; }
+.bin-meta { min-width: 0; }
+.bin-name { font-size: 12px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bin-dur { font-size: 10.5px; color: var(--dim); }
+
+/* stage */
+.stage { display: flex; flex-direction: column; gap: 12px; }
+.canvas-wrap {
+  position: relative; background: #05050a; border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 12px; display: grid; place-items: center; min-height: 340px;
+}
+#preview { max-width: 100%; max-height: 58vh; border-radius: 10px; background: #000; display: block; }
+
+.transport {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.timecode { font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--muted); font-weight: 650; }
+.timecode b { color: var(--text); }
+
+.scrub {
+  flex: 1; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.09);
+  position: relative; cursor: pointer; overflow: hidden;
+}
+.scrub-fill { position: absolute; inset: 0 auto 0 0; background: var(--grad); border-radius: 999px; }
+
+/* timeline */
+.timeline-panel { margin-top: 14px; }
+.timeline {
+  display: flex; gap: 6px; padding: 14px; overflow-x: auto; min-height: 92px; align-items: stretch;
+}
+.tl-clip {
+  position: relative; min-width: 92px; border-radius: 10px; padding: 9px 10px;
+  background: linear-gradient(180deg, rgba(124, 92, 255, 0.28), rgba(124, 92, 255, 0.12));
+  border: 1px solid rgba(124, 92, 255, 0.42); cursor: grab; transition: 0.15s;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.tl-clip:hover { border-color: rgba(124, 92, 255, 0.8); }
+.tl-clip.selected { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+.tl-clip.dragging { opacity: 0.4; }
+.tl-clip .tl-name { font-size: 11.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-clip .tl-dur { font-size: 10px; color: #c3bdf0; font-variant-numeric: tabular-nums; }
+.tl-clip .tl-idx {
+  position: absolute; top: -7px; left: 8px; font-size: 9px; font-weight: 850;
+  background: var(--accent); color: #08080f; border-radius: 999px; padding: 1px 6px;
+}
+.tl-empty { color: var(--dim); font-size: 12.5px; padding: 22px; text-align: center; width: 100%; }
+
+/* inspector */
+.tabs { display: flex; border-bottom: 1px solid var(--border); }
+.tab {
+  flex: 1; padding: 10px 6px; font-size: 11.5px; font-weight: 750; color: var(--dim);
+  background: transparent; border: 0; border-bottom: 2px solid transparent; transition: 0.15s;
+}
+.tab:hover { color: var(--muted); }
+.tab.active { color: var(--text); border-bottom-color: var(--accent); }
+
+.field { margin-bottom: 13px; }
+.field label { display: block; font-size: 11px; font-weight: 750; letter-spacing: 0.05em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
+.field input[type="text"], .field input[type="number"], .field select, .field textarea {
+  width: 100%; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--border);
+  border-radius: 9px; padding: 9px 10px; font-size: 13px; outline: none; transition: 0.15s;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.16); }
+.field textarea { resize: vertical; min-height: 74px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
+
+.seg { display: flex; gap: 6px; }
+.seg button {
+  flex: 1; padding: 8px 4px; border-radius: 9px; border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02); font-size: 11.5px; font-weight: 700; color: var(--muted); transition: 0.15s;
+}
+.seg button:hover { color: var(--text); }
+.seg button.active { background: rgba(124, 92, 255, 0.2); border-color: rgba(124, 92, 255, 0.55); color: #ded7ff; }
+
+.row { display: flex; gap: 8px; align-items: center; }
+.row.between { justify-content: space-between; }
+.muted { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.tiny { font-size: 11px; color: var(--dim); }
+.hr { height: 1px; background: var(--border); margin: 14px 0; }
+
+.lock {
+  display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 800;
+  letter-spacing: 0.05em; text-transform: uppercase; color: #ffd9a1;
+  background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.32);
+  padding: 2px 7px; border-radius: 999px;
+}
+
+/* moments list */
+.moment {
+  border: 1px solid var(--border); border-radius: 11px; padding: 11px; margin-bottom: 8px;
+  background: rgba(255, 255, 255, 0.02); cursor: pointer; transition: 0.15s;
+}
+.moment:hover { border-color: var(--border-strong); background: var(--panel-2); }
+.moment-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.moment-score { font-size: 18px; font-weight: 850; letter-spacing: -0.03em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.moment-time { font-size: 11px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.reason { font-size: 10.5px; color: var(--muted); line-height: 1.45; }
+.reason b { color: #c9cbdb; font-weight: 650; }
+
+/* progress */
+.progress { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); overflow: hidden; }
+.progress > i { display: block; height: 100%; width: 0; background: var(--grad); transition: width 0.2s; }
+
+/* ---------------------------------------------------------------- modal */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100; background: rgba(4, 4, 9, 0.72);
+  backdrop-filter: blur(9px); display: grid; place-items: center; padding: 22px;
+  animation: fade 0.16s ease;
+}
+.modal {
+  width: min(560px, 100%); background: #0d0d18; border: 1px solid var(--border-strong);
+  border-radius: 20px; padding: 26px; box-shadow: var(--shadow);
+  animation: rise 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  max-height: 88vh; overflow-y: auto;
+}
+.modal h3 { margin: 0 0 8px; font-size: 21px; letter-spacing: -0.03em; }
+.modal p { color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+
+/* toast */
+#toast {
+  position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: #12121e; border: 1px solid var(--border-strong); border-radius: 12px;
+  padding: 12px 18px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow);
+  opacity: 0; pointer-events: none; transition: 0.22s; z-index: 200; max-width: 90vw;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+#toast.good { border-color: rgba(52, 211, 153, 0.5); }
+#toast.bad { border-color: rgba(248, 113, 113, 0.5); }
+
+/* misc */
+.kbd {
+  display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 6px;
+  border-radius: 5px; border: 1px solid var(--border-strong); background: rgba(255, 255, 255, 0.05);
+  color: var(--muted); font-family: ui-monospace, monospace;
+}
+.footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--dim); font-size: 12px; text-align: center; }
+
+@media (max-width: 1080px) {
+  .editor-grid { grid-template-columns: 1fr; }
+  .grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
+  .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 680px) {
+  .wrap { padding: 0 16px; }
+  .grid.cols-3, .grid.cols-4, .pricing-grid { grid-template-columns: 1fr; }
+  .hero { padding: 52px 0 30px; }
+  .nav { display: none; }
+}
+
+/* Clip Theory — editor extras layered on top of app.css */
+
+/* range inputs */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+  margin: 6px 0;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--grad);
+  border: 2px solid #0b0b14;
+  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.18);
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #a78bfa;
+  border: 2px solid #0b0b14;
+  cursor: pointer;
+}
+
+/* checkbox */
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* colour swatches */
+input[type="color"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 34px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="color"]::-webkit-color-swatch-wrapper { padding: 2px; }
+input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 5px; }
+
+/* tighter tabs so five fit in the inspector */
+.tabs .tab { font-size: 10.5px; padding: 11px 2px; letter-spacing: 0.01em; }
+
+/* selected clip in the bin */
+.bin-item.active { border-color: rgba(34, 211, 238, 0.55); background: rgba(34, 211, 238, 0.08); }
+
+/* timeline clip width is set inline; keep the flex behaviour predictable */
+.tl-clip { flex: 0 0 auto; }
+.tl-clip .tl-dur { margin-top: 6px; }
+
+/* comparison table */
+table.cmp {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.8px;
+  min-width: 560px;
+}
+table.cmp th, table.cmp td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  vertical-align: top;
+}
+table.cmp thead th {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+  font-weight: 800;
+  border-bottom-color: var(--border-strong);
+}
+table.cmp td:first-child { color: var(--text); font-weight: 650; }
+table.cmp th.us, table.cmp td.us { color: #ded7ff; background: rgba(124, 92, 255, 0.07); }
+table.cmp tbody tr:last-child td { border-bottom: 0; }
+
+/* modal plan rows */
+.plan-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 9px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.plan-row .pr-main { flex: 1; min-width: 0; }
+.plan-row h4 { margin: 0 0 3px; font-size: 14px; }
+.plan-row .pr-price { font-size: 12.5px; color: var(--muted); font-weight: 650; }
+
+/* small inline spinner for the analyzer */
+.spin {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-top-color: var(--accent-2);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: -1px;
+  margin-right: 6px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* progress bar when hidden keeps layout stable */
+.progress.hidden { display: none !important; }
+
+/* make the preview canvas behave in portrait and landscape */
+#preview { object-fit: contain; }
+
+/* ---------------------------------------------------------------- mobile chrome
+   app.css hides the nav under 680px, which stranded phone users inside the editor
+   with no way back to Home or Pricing. Keep it, as a second row. */
+@media (max-width: 680px) {
+  .topbar { padding: 10px 14px; gap: 10px; flex-wrap: wrap; }
+  .brand small { display: none; }
+  .nav {
+    display: flex;
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-around;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 4px;
+  }
+  .nav button { flex: 1; font-size: 13px; padding: 7px 6px; }
+  .plan-pill { font-size: 11px; padding: 5px 9px; }
+  .topbar-right { gap: 6px; }
+
+  .transport { flex-wrap: wrap; }
+  .transport .scrub { flex: 1 1 100%; order: 5; margin-top: 4px; }
+  .canvas-wrap { min-height: 0; padding: 8px; }
+  #preview { max-height: 46vh; }
+  .tabs .tab { font-size: 10px; padding: 10px 1px; }
+  .modal { padding: 20px; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">✂</span>
+    Clip Theory <small>local-first</small>
+  </div>
+  <nav class="nav">
+    <button data-view="home" class="active">Home</button>
+    <button data-view="editor">Editor</button>
+    <button data-view="pricing">Pricing</button>
+  </nav>
+  <div class="topbar-right">
+    <span class="plan-pill" id="planPill"><span class="dot"></span> Free</span>
+    <button class="btn sm" id="btnUpgrade">Upgrade</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================================ HOME -->
+<section id="view-home">
+  <div class="wrap">
+    <div class="hero">
+      <span class="eyebrow">● Runs 100% on your device</span>
+      <h1>Turn long videos into <span class="grad">scroll-stopping clips</span> — without uploading a thing.</h1>
+      <p class="lead">Clip Theory trims, reframes, captions and publishes vertical clips straight from your browser. No queue, no credits, no cloud bill — your footage never leaves your machine.</p>
+      <div class="hero-cta">
+        <button class="btn primary" id="heroStart">Open the editor</button>
+        <button class="btn" data-view="pricing">See pricing</button>
+      </div>
+    </div>
+
+    <div class="dropzone" id="dropzone">
+      <div class="dz-icon">🎬</div>
+      <h3>Drop a video here to start</h3>
+      <p>MP4, MOV, WebM or MKV — as big as your device can handle. It stays local.</p>
+      <button class="btn primary" id="dzPick">Choose a video</button>
+    </div>
+
+    <div class="trust-row">
+      <span>🔒 Nothing is uploaded</span>
+      <span>⚡ No queue, no render farm</span>
+      <span>💸 No per-minute credits</span>
+      <span>📱 Web, desktop and mobile</span>
+    </div>
+  </div>
+
+  <div class="wrap section">
+    <div class="section-head">
+      <h2>Everything the cloud tools do — <span class="grad">on your own hardware</span></h2>
+      <p>The table stakes are table stakes. We matched them, then made the parts people complain about honest.</p>
+    </div>
+    <div class="grid cols-3">
+      <div class="card">
+        <span class="ico">⚡</span>
+        <span class="tag">Local-first</span>
+        <h4>Zero-upload processing</h4>
+        <p>Your video is decoded, composited and encoded by your own CPU and GPU. Nothing is sent to a server, so a 40-minute file starts exporting the second you click.</p>
+      </div>
+      <div class="card">
+        <span class="ico">🧠</span>
+        <span class="tag">Differentiator</span>
+        <h4>Clip scores you can read</h4>
+        <p>Every suggested moment shows its reasoning — speech density, vocal dynamics, loudness, emphasis peaks and length — instead of an opaque "virality score" you have to trust.</p>
+      </div>
+      <div class="card">
+        <span class="ico">🎯</span>
+        <span class="tag">Smart</span>
+        <h4>Auto-reframe that follows the action</h4>
+        <p>Motion-centroid tracking keeps the moving subject in frame when you go from 16:9 to 9:16. Nudge the focus point yourself any time.</p>
+      </div>
+      <div class="card">
+        <span class="ico">💬</span>
+        <span class="tag">Captions</span>
+        <h4>Word-level animated captions</h4>
+        <p>Four caption styles with per-word highlighting, top or bottom placement, brand colours, SRT/VTT import and export, plus script-to-timed-captions in one click.</p>
+      </div>
+      <div class="card">
+        <span class="ico">🚀</span>
+        <span class="tag">Publish</span>
+        <h4>Six platforms, one pass</h4>
+        <p>TikTok, Instagram Reels, Facebook Reels, YouTube Shorts, X and LinkedIn — each with its real aspect ratio, duration limit and caption limit built in.</p>
+      </div>
+      <div class="card">
+        <span class="ico">🧾</span>
+        <span class="tag">Pricing</span>
+        <h4>Flat, fee-honest pricing</h4>
+        <p>No credit that expires, no per-minute meter. We can charge flat because there is no server bill to pass on to you — and we tell you exactly why annual is cheaper.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap section">
+    <div class="section-head">
+      <h2>Three platforms, <span class="grad">one engine</span></h2>
+      <p>Same project, same shortcuts, same files. Each build gets the perks of the platform it lives on.</p>
+    </div>
+    <div class="grid cols-3">
+      <div class="card">
+        <span class="ico">🌐</span>
+        <h4>Web app</h4>
+        <p>Opens in any modern browser with no install and no account. Processing happens browser-side, so there is nothing to wait in line for — and nothing for us to pay for.</p>
+      </div>
+      <div class="card">
+        <span class="ico">🖥️</span>
+        <h4>Desktop app</h4>
+        <p>A tiny native shell (Tauri) around the same engine: native FFmpeg for exotic codecs, batch queues, watch folders and full offline use.</p>
+      </div>
+      <div class="card">
+        <span class="ico">📱</span>
+        <h4>Mobile app</h4>
+        <p>A native shell (Capacitor) with share-sheet import, camera capture, and export straight into the TikTok, Instagram or Facebook app already on your phone.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap section">
+    <div class="section-head">
+      <h2>How it works</h2>
+      <p>Three steps, no account, no upload bar.</p>
+    </div>
+    <div class="grid cols-3">
+      <div class="card"><span class="tag">01</span><h4>Drop a video</h4><p>Pick a file or drag it onto the page. It loads from your disk into the editor — nothing is transmitted.</p></div>
+      <div class="card"><span class="tag">02</span><h4>Cut, caption, reframe</h4><p>Trim and reorder on the timeline, let the analyzer suggest moments, pick a caption style, choose an aspect ratio.</p></div>
+      <div class="card"><span class="tag">03</span><h4>Export or publish</h4><p>Render at up to 4K, download it, or hand it straight to the platform's share sheet or uploader.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ EDITOR -->
+<section id="view-editor" class="hidden">
+  <div class="wrap editor-shell">
+    <div class="editor-grid">
+
+      <!-- media bin -->
+      <aside class="panel">
+        <div class="panel-head">Media <span class="tiny" id="mediaCount" style="margin-left:auto">0</span></div>
+        <div class="panel-body">
+          <button class="btn sm" id="btnAddMedia" style="width:100%">＋ Add video</button>
+          <div class="hr"></div>
+          <div class="bin-list" id="binList"></div>
+          <p class="tiny" id="binHint" style="margin-top:10px">Click a media item to add it to the timeline. Files never leave this device.</p>
+        </div>
+      </aside>
+
+      <!-- stage -->
+      <div class="stage">
+        <div class="canvas-wrap">
+          <canvas id="preview" width="540" height="960"></canvas>
+        </div>
+
+        <div class="transport">
+          <button class="btn icon" id="btnPlay" title="Play / pause (Space)">▶</button>
+          <button class="btn icon" id="btnPrev" title="Back one second">⏮</button>
+          <div class="timecode"><b id="tcNow">0:00</b> / <span id="tcTotal">0:00</span></div>
+          <div class="scrub" id="scrub"><div class="scrub-fill" id="scrubFill"></div></div>
+          <button class="btn sm" id="btnSplit" title="Split at playhead (S)">Split</button>
+        </div>
+
+        <div class="panel timeline-panel">
+          <div class="panel-head">
+            Timeline
+            <span class="tiny" id="tlMeta" style="margin-left:auto"></span>
+            <button class="btn sm ghost" id="btnUndo" title="Undo (Ctrl+Z)">↶</button>
+            <button class="btn sm ghost" id="btnRedo" title="Redo (Ctrl+Shift+Z)">↷</button>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </div>
+      </div>
+
+      <!-- inspector -->
+      <aside class="panel">
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-tab="clip">Clip</button>
+          <button class="tab" data-tab="style">Style</button>
+          <button class="tab" data-tab="captions">Text</button>
+          <button class="tab" data-tab="moments">Moments</button>
+          <button class="tab" data-tab="export">Export</button>
+        </div>
+        <div class="panel-body">
+
+          <!-- CLIP -->
+          <div class="tabpane" data-pane="clip">
+            <p class="muted" id="clipEmpty">Select a clip in the timeline to trim it, or add media on the left.</p>
+            <div id="clipControls" class="hidden">
+              <div class="field">
+                <label>Source clip</label>
+                <div class="tiny" id="clipName">—</div>
+              </div>
+              <div class="field">
+                <label>In point <span class="tiny" id="inVal"></span></label>
+                <input type="range" id="clipIn" min="0" max="10" step="0.05" value="0">
+              </div>
+              <div class="field">
+                <label>Out point <span class="tiny" id="outVal"></span></label>
+                <input type="range" id="clipOut" min="0" max="10" step="0.05" value="1">
+              </div>
+              <div class="field">
+                <label>Duration</label>
+                <div class="row between"><span class="tiny" id="clipDur"></span><span class="tiny" id="clipLimit"></span></div>
+              </div>
+              <div class="hr"></div>
+              <div class="field">
+                <label>Reframe focus</label>
+                <div class="row"><span class="tiny" style="width:12px">X</span><input type="range" id="focusX" min="0" max="1" step="0.01" value="0.5"></div>
+                <div class="row" style="margin-top:6px"><span class="tiny" style="width:12px">Y</span><input type="range" id="focusY" min="0" max="1" step="0.01" value="0.5"></div>
+              </div>
+              <div class="hr"></div>
+              <div class="row" style="flex-wrap:wrap">
+                <button class="btn sm" id="btnDupClip">Duplicate</button>
+                <button class="btn sm" id="btnSplit2">Split</button>
+                <button class="btn sm" id="btnMergeClip">Merge next</button>
+                <button class="btn sm danger" id="btnDelClip">Delete</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STYLE -->
+          <div class="tabpane hidden" data-pane="style">
+            <div class="field">
+              <label>Aspect ratio</label>
+              <div class="seg" id="segAspect">
+                <button data-aspect="9:16">9:16</button>
+                <button data-aspect="1:1">1:1</button>
+                <button data-aspect="16:9">16:9</button>
+                <button data-aspect="4:5">4:5</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Caption style</label>
+              <select id="selCaptionStyle"></select>
+            </div>
+            <div class="field">
+              <label>Caption position</label>
+              <div class="seg" id="segCapPos">
+                <button data-pos="bottom">Bottom</button>
+                <button data-pos="top">Top</button>
+              </div>
+            </div>
+            <div class="field">
+              <div class="row between">
+                <label style="margin:0">Show captions</label>
+                <input type="checkbox" id="chkCaptions" checked>
+              </div>
+            </div>
+            <div class="hr"></div>
+            <div class="field">
+              <label>Brand colours</label>
+              <div class="row">
+                <input type="color" id="colPrimary" title="Highlight" value="#7c5cff">
+                <input type="color" id="colAccent" title="Caption pill" value="#22d3ee">
+                <input type="color" id="colText" title="Text" value="#ffffff">
+              </div>
+              <p class="tiny" style="margin-top:6px">Highlight · pill · text</p>
+            </div>
+            <div class="hr"></div>
+            <div class="field">
+              <label>Recipes</label>
+              <div class="row">
+                <select id="selRecipe"><option value="">No recipe</option></select>
+                <button class="btn sm" id="btnSaveRecipe">Save</button>
+              </div>
+              <p class="tiny" id="recipeHint" style="margin-top:6px"></p>
+            </div>
+          </div>
+
+          <!-- CAPTIONS -->
+          <div class="tabpane hidden" data-pane="captions">
+            <div class="field">
+              <label>Captions (SRT / VTT / plain script)</label>
+              <textarea id="capText" placeholder="Paste an .srt or .vtt file here, or just paste a script…"></textarea>
+              <div class="row" style="margin-top:8px;flex-wrap:wrap">
+                <button class="btn sm" id="btnParseCaps">Parse SRT/VTT</button>
+                <button class="btn sm" id="btnCapsFromScript">From script</button>
+                <button class="btn sm" id="btnExportSrt">.srt</button>
+                <button class="btn sm ghost" id="btnClearCaps">Clear</button>
+              </div>
+            </div>
+            <p class="tiny" id="capCount">No captions yet.</p>
+            <div class="hr"></div>
+            <p class="muted">Captions are burned into the export and drawn live in the preview. "From script" spreads your text across the whole timeline, word-timed for highlighting.</p>
+          </div>
+
+          <!-- MOMENTS -->
+          <div class="tabpane hidden" data-pane="moments">
+            <p class="muted">Find the strongest moments in the audio track — computed on your device, with the reasoning shown.</p>
+            <button class="btn sm" id="btnAnalyze" style="margin:10px 0;width:100%">Analyze audio</button>
+            <div id="momentsList"></div>
+          </div>
+
+          <!-- EXPORT -->
+          <div class="tabpane hidden" data-pane="export">
+            <div class="field">
+              <label>Platform</label>
+              <select id="selPlatform"></select>
+              <p class="tiny" id="platformNote" style="margin-top:6px"></p>
+            </div>
+            <div class="field">
+              <label>Post caption</label>
+              <textarea id="expCaption" style="min-height:58px" placeholder="Write the caption for this post…"></textarea>
+              <p class="tiny" id="capLimitNote" style="margin-top:6px"></p>
+            </div>
+            <div class="field">
+              <label>Resolution</label>
+              <div class="seg" id="segRes">
+                <button data-res="720">720p</button>
+                <button data-res="1080">1080p</button>
+                <button data-res="2160">4K</button>
+              </div>
+              <p class="tiny" id="resHint" style="margin-top:6px"></p>
+            </div>
+            <div class="hr"></div>
+            <p class="tiny" id="exportSummary" style="margin-bottom:10px"></p>
+            <button class="btn primary" id="btnExport" style="width:100%">Export clip</button>
+            <div class="progress hidden" id="exportProg" style="margin-top:10px"><i></i></div>
+            <p class="tiny" id="exportStatus" style="margin-top:8px"></p>
+            <div id="exportResult" class="hidden" style="margin-top:12px">
+              <div class="hr"></div>
+              <div class="row" style="flex-wrap:wrap">
+                <button class="btn sm" id="btnDownload">Download</button>
+                <button class="btn sm" id="btnShare">Share</button>
+                <button class="btn sm" id="btnOpenUploader">Open uploader</button>
+              </div>
+              <p class="tiny" id="resultMeta" style="margin-top:8px"></p>
+            </div>
+            <div class="hr"></div>
+            <button class="btn sm" id="btnExportAll" style="width:100%">Export for all 6 platforms <span class="lock">Paid</span></button>
+          </div>
+
+        </div>
+      </aside>
+    </div>
+  </div>
+  <video id="playerVideo" class="hidden" playsinline></video>
+</section>
+
+<!-- ============================================================ PRICING -->
+<section id="view-pricing" class="hidden">
+  <div class="wrap section">
+    <div class="section-head">
+      <h2>Flat pricing. <span class="grad">No credits.</span></h2>
+      <p>One price, unlimited exports on paid plans. We can charge flat because your computer does the rendering — there is no server bill to pass on to you.</p>
+    </div>
+    <div class="pricing-grid" id="pricingGrid"></div>
+    <div class="fee-note" id="feeNote"></div>
+
+    <div class="card" style="margin-top:26px">
+      <h4 style="margin-bottom:14px">How we compare</h4>
+      <div style="overflow-x:auto">
+        <table class="cmp">
+          <thead>
+            <tr><th></th><th class="us">Clip Theory</th><th>Typical cloud clipper</th><th>Desktop editor</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Where it renders</td><td class="us">Your device</td><td>Their servers, in a queue</td><td>Your device</td></tr>
+            <tr><td>Price model</td><td class="us">Flat, unlimited on paid</td><td>Per-minute credits that expire</td><td>One-off or subscription</td></tr>
+            <tr><td>Free tier</td><td class="us">3 exports / month, 720p</td><td>Watermarked, 1–3 exports</td><td>Feature-limited</td></tr>
+            <tr><td>Clip scores</td><td class="us">Explained factor by factor</td><td>Opaque "virality score"</td><td>None</td></tr>
+            <tr><td>Captions</td><td class="us">Word-level, editable, 4 styles</td><td>Auto, often hard to fix</td><td>Manual</td></tr>
+            <tr><td>Platforms</td><td class="us">TikTok, Instagram, Facebook, YouTube, X, LinkedIn</td><td>Varies</td><td>Varies</td></tr>
+            <tr><td>Works offline</td><td class="us">Yes</td><td>No</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  Clip Theory — local-first video clipping. Your files stay on your device.
+</footer>
+
+<input type="file" id="fileInput" accept="video/*,.mkv,.mov,.m4v" multiple class="hidden">
+<div id="toast"></div>
+<div id="modalRoot"></div>
+
+<script>
+(() => {
+  // js/core/licensing.js
+  var FEES = {
+    percent: 0.036,
+    fixed: 0.3,
+    label: "Stripe card 2.9% + $0.30, plus 0.7% Stripe Billing"
+  };
+  var PLANS = {
+    free: {
+      id: "free",
+      name: "Free",
+      price: 0,
+      annual: 0,
+      blurb: "Try everything, export a little.",
+      limits: {
+        exportsPerMonth: 3,
+        maxResolution: 720,
+        watermark: true,
+        batch: false,
+        allPlatforms: false,
+        maxClipSeconds: 90,
+        recipes: 1,
+        brandKits: 1,
+        fastRender: false
+      },
+      features: ["3 exports / month", "720p with Clip Theory watermark", "Clips up to 90s", "All editing tools", "1 saved recipe"]
+    },
+    creator: {
+      id: "creator",
+      name: "Creator",
+      price: 6.99,
+      annual: 59,
+      blurb: "For solo creators posting weekly.",
+      limits: {
+        exportsPerMonth: Infinity,
+        maxResolution: 1080,
+        watermark: false,
+        batch: true,
+        allPlatforms: true,
+        maxClipSeconds: Infinity,
+        recipes: Infinity,
+        brandKits: 3,
+        fastRender: true
+      },
+      features: ["Unlimited exports", "1080p, no watermark", "Unlimited clip length", "All 6 platforms in one pass", "Batch export", "Unlimited recipes"]
+    },
+    studio: {
+      id: "studio",
+      name: "Studio",
+      price: 14.99,
+      annual: 129,
+      blurb: "For agencies and high-volume clippers.",
+      limits: {
+        exportsPerMonth: Infinity,
+        maxResolution: 2160,
+        watermark: false,
+        batch: true,
+        allPlatforms: true,
+        maxClipSeconds: Infinity,
+        recipes: Infinity,
+        brandKits: 20,
+        fastRender: true
+      },
+      features: ["Everything in Creator", "4K exports", "20 brand kits", "Local API / CLI access", "Priority support"]
+    },
+    lifetime: {
+      id: "lifetime",
+      name: "Lifetime",
+      price: 99,
+      annual: 99,
+      oneTime: true,
+      blurb: "Pay once. Own it forever.",
+      limits: {
+        exportsPerMonth: Infinity,
+        maxResolution: 2160,
+        watermark: false,
+        batch: true,
+        allPlatforms: true,
+        maxClipSeconds: Infinity,
+        recipes: Infinity,
+        brandKits: 20,
+        fastRender: true
+      },
+      features: ["All Studio features", "One payment, no subscription", "All future 1.x updates"]
+    }
+  };
+  function feesOn(price, fees = FEES) {
+    return price * fees.percent + fees.fixed;
+  }
+  function economics(price, fees = FEES) {
+    const fee = feesOn(price, fees);
+    const net = price - fee;
+    return { price, fee, net, feePct: price ? fee / price * 100 : 0, netPct: price ? net / price * 100 : 0 };
+  }
+  function annualAdvantage(plan, fees = FEES) {
+    if (!plan.price || plan.oneTime) return null;
+    const m = economics(plan.price, fees);
+    const a = economics(plan.annual, fees);
+    return {
+      monthlyNetPerYear: m.net * 12,
+      annualNet: a.net,
+      feesSaved: m.fee * 12 - a.fee,
+      netDifference: a.net - m.net * 12,
+      savingsForUser: plan.price * 12 - plan.annual,
+      discountPct: Math.round((1 - plan.annual / (plan.price * 12)) * 100)
+    };
+  }
+  var STORE_KEY = "cliptheory.license.v1";
+  function monthKey() {
+    const d = /* @__PURE__ */ new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  }
+  var Entitlements = class {
+    constructor() {
+      this.state = this._load();
+    }
+    _load() {
+      let s = null;
+      try {
+        s = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+      } catch {
+        s = null;
+      }
+      if (!s) s = { plan: "free", key: null, usage: { month: monthKey(), exports: 0 }, activatedAt: null };
+      if (s.usage.month !== monthKey()) s.usage = { month: monthKey(), exports: 0 };
+      return s;
+    }
+    _save() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(this.state));
+    }
+    get plan() {
+      return PLANS[this.state.plan] || PLANS.free;
+    }
+    get planId() {
+      return this.state.plan;
+    }
+    /** How many exports remain this month (Infinity for paid plans). */
+    get exportsLeft() {
+      const lim = this.plan.limits.exportsPerMonth;
+      if (lim === Infinity) return Infinity;
+      return Math.max(0, lim - this.state.usage.exports);
+    }
+    /** Can this plan do `thing`? Returns { ok, reason }. */
+    can(action, context = {}) {
+      const L = this.plan.limits;
+      switch (action) {
+        case "export": {
+          if (this.exportsLeft <= 0) {
+            return { ok: false, reason: `You've used all ${L.exportsPerMonth} free exports this month.` };
+          }
+          return { ok: true };
+        }
+        case "resolution": {
+          const want = context.resolution || 720;
+          if (want > L.maxResolution) {
+            return { ok: false, reason: `${want}p export needs the ${want > 1080 ? "Studio" : "Creator"} plan.` };
+          }
+          return { ok: true };
+        }
+        case "noWatermark":
+          return L.watermark ? { ok: false, reason: "Removing the watermark is a paid feature." } : { ok: true };
+        case "batch":
+          return L.batch ? { ok: true } : { ok: false, reason: "Batch export is a paid feature." };
+        case "allPlatforms":
+          return L.allPlatforms ? { ok: true } : { ok: false, reason: "One-click export to every platform is a paid feature." };
+        case "clipLength": {
+          const secs = context.seconds || 0;
+          if (secs > L.maxClipSeconds) {
+            return { ok: false, reason: `Free clips are capped at ${L.maxClipSeconds}s. Upgrade for unlimited length.` };
+          }
+          return { ok: true };
+        }
+        case "recipe":
+          return (context.count || 0) < L.recipes ? { ok: true } : { ok: false, reason: "Recipe limit reached for your plan." };
+        default:
+          return { ok: true };
+      }
+    }
+    /** Record one export against the monthly quota. */
+    consumeExport() {
+      if (this.plan.limits.exportsPerMonth === Infinity) return;
+      this.state.usage.exports += 1;
+      this._save();
+    }
+    /**
+     * Activate a plan with a key.
+     *
+     * Offline verification: a key is `CT-<PLAN>-<SERIAL>-<CHECKSUM>` where the
+     * checksum hashes `plan:serial`. The serial makes every customer's key unique
+     * (so one leaked key is traceable and revocable by blocklist), while still
+     * needing no server to verify.
+     *
+     * This is deliberately simple: anyone with the app's source can mint a key.
+     * When billing justifies it, replace this method with a server check — the rest
+     * of the app only ever calls `ent.can(...)`, so nothing else has to change.
+     */
+    activate(key) {
+      const m = /^CT-(FREE|CREATOR|STUDIO|LIFETIME)-([A-Z0-9]{4})-([A-Z0-9]{4})$/.exec((key || "").trim().toUpperCase());
+      if (!m) return { ok: false, reason: "That key doesn't look right. It should look like CT-CREATOR-7K2M-AB12." };
+      const plan = m[1].toLowerCase();
+      const serial = m[2];
+      if (checksum(plan + ":" + serial) !== m[3]) {
+        return { ok: false, reason: "Key checksum failed \u2014 this key is not valid." };
+      }
+      this.state.plan = plan;
+      this.state.key = key.trim().toUpperCase();
+      this.state.activatedAt = Date.now();
+      this._save();
+      return { ok: true, plan, serial };
+    }
+    downgrade() {
+      this.state.plan = "free";
+      this.state.key = null;
+      this._save();
+    }
+  };
+  function checksum(seed) {
+    let h = 2166136261;
+    for (const ch of "cliptheory:" + seed) {
+      h ^= ch.charCodeAt(0);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h.toString(36).toUpperCase().slice(-4).padStart(4, "0");
+  }
+
+  // js/config.js
+  var CONFIG = {
+    paymentLinks: {
+      creator_month: "",
+      creator_year: "",
+      studio_month: "",
+      studio_year: "",
+      lifetime: ""
+    },
+    /**
+     * Optional Stripe promotion code, applied to every checkout.
+     * Leave empty to charge list price.
+     */
+    promoCode: "",
+    /** Shown in the "I have a key" dialog and on the receipt note. */
+    supportEmail: ""
+  };
+  function cycleFor(planId) {
+    return planId === "lifetime" ? "once" : "month";
+  }
+  function paymentLink(planId, cycle = cycleFor(planId)) {
+    const links = CONFIG.paymentLinks || {};
+    const raw = links[`${planId}_${cycle}`] || links[`${planId}_year`] || links[`${planId}_month`] || links[planId] || "";
+    if (!raw) return "";
+    try {
+      const url = new URL(raw);
+      if (url.protocol !== "https:") return "";
+      if (CONFIG.promoCode) url.searchParams.set("prefilled_promo_code", CONFIG.promoCode);
+      url.searchParams.set("client_reference_id", `${planId}_${cycle}`);
+      return url.toString();
+    } catch {
+      return "";
+    }
+  }
+
+  // js/ui.js
+  var $ = (sel, root = document) => root.querySelector(sel);
+  var $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  var ent = new Entitlements();
+  function fmtTime(sec) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, "0")}`;
+  }
+  function esc(str) {
+    return String(str ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  }
+  var toastTimer = null;
+  function toast(msg, kind = "") {
+    const t = $("#toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.className = "show " + kind;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.className = "";
+    }, 3400);
+  }
+  function escClose(e) {
+    if (e.key === "Escape") closeModal();
+  }
+  function openModal(html) {
+    const root = $("#modalRoot");
+    if (!root) return;
+    root.innerHTML = `<div class="modal-backdrop" data-close="1"><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`;
+    const backdrop = root.querySelector(".modal-backdrop");
+    backdrop.addEventListener("click", (e) => {
+      if (e.target.dataset.close) closeModal();
+    });
+    document.addEventListener("keydown", escClose);
+    const first = root.querySelector("input, button");
+    if (first) setTimeout(() => {
+      try {
+        first.focus();
+      } catch {
+      }
+    }, 30);
+  }
+  function closeModal() {
+    const root = $("#modalRoot");
+    if (root) root.innerHTML = "";
+    document.removeEventListener("keydown", escClose);
+  }
+  function go(view) {
+    for (const v of ["home", "editor", "pricing"]) {
+      const el = document.getElementById("view-" + v);
+      if (el) el.classList.toggle("hidden", v !== view);
+    }
+    $$(".nav button").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
+    window.scrollTo(0, 0);
+    document.dispatchEvent(new CustomEvent("viewchange", { detail: view }));
+  }
+  function refreshPlanUI() {
+    const plan = ent.plan;
+    const paid = plan.id !== "free";
+    const pill = $("#planPill");
+    if (pill) {
+      pill.className = "plan-pill" + (paid ? " paid" : "");
+      const left = ent.exportsLeft;
+      pill.innerHTML = `<span class="dot"></span> ${esc(plan.name)}${left === Infinity ? "" : ` \xB7 ${left} export${left === 1 ? "" : "s"} left`}`;
+    }
+    const btn = $("#btnUpgrade");
+    if (btn) btn.textContent = paid ? "Manage plan" : "Upgrade";
+  }
+  function openPaywall(reason) {
+    openModal(`
+    <h3>That's a paid feature</h3>
+    <p>${esc(reason || "This action is part of a paid plan.")}</p>
+    <div class="hr"></div>
+    <p class="muted"><b>Creator \u2014 $6.99/mo</b> unlocks unlimited exports, 1080p with no watermark, unlimited clip length, all six platforms in one pass, batch export and unlimited recipes.</p>
+    <div class="modal-actions">
+      <button class="btn ghost" data-act="close">Not now</button>
+      <button class="btn" data-act="activate">I have a key</button>
+      <button class="btn primary" data-act="plans">See plans</button>
+    </div>`);
+    $$("#modalRoot [data-act]").forEach((b) => b.addEventListener("click", () => {
+      const act = b.dataset.act;
+      if (act === "close") closeModal();
+      if (act === "plans") {
+        closeModal();
+        go("pricing");
+      }
+      if (act === "activate") openActivate();
+    }));
+  }
+  function openActivate() {
+    openModal(`
+    <h3>Activate a licence key</h3>
+    <p>Keys look like <span class="kbd">CT-CREATOR-XXXX</span>. They are verified on your device, so activation works offline and needs no account.</p>
+    <div class="field" style="margin-top:16px">
+      <label>Licence key</label>
+      <input type="text" id="keyInput" placeholder="CT-CREATOR-XXXX" autocomplete="off" spellcheck="false">
+    </div>
+    <p class="tiny" id="keyMsg"></p>
+    <div class="modal-actions">
+      <button class="btn ghost" data-act="close">Cancel</button>
+      <button class="btn primary" data-act="apply">Activate</button>
+    </div>`);
+    const input = $("#keyInput");
+    const msg = $("#keyMsg");
+    const apply = () => {
+      const res = ent.activate(input.value);
+      if (!res.ok) {
+        msg.textContent = res.reason;
+        msg.style.color = "var(--bad)";
+        return;
+      }
+      closeModal();
+      refreshPlanUI();
+      document.dispatchEvent(new CustomEvent("planchange"));
+      toast(`Licence activated \u2014 ${PLANS[res.plan].name}`, "good");
+    };
+    $('#modalRoot [data-act="close"]').addEventListener("click", closeModal);
+    $('#modalRoot [data-act="apply"]').addEventListener("click", apply);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") apply();
+    });
+  }
+  function openUpgrade(focusId) {
+    const ids = ["creator", "studio", "lifetime"];
+    const rows = ids.map((id) => {
+      const p = PLANS[id];
+      const link = paymentLink(id);
+      const price = p.oneTime ? `$${p.price} once` : `$${p.price}/mo \xB7 $${p.annual}/yr`;
+      return `
+      <div class="plan-row"${id === focusId ? ' style="border-color:rgba(124,92,255,.55)"' : ""}>
+        <div class="pr-main">
+          <h4>${esc(p.name)}</h4>
+          <div class="pr-price">${price}</div>
+        </div>
+        <button class="btn sm ${id === "creator" ? "primary" : ""}" data-buy="${id}">${link ? "Buy" : "Set link"}</button>
+      </div>`;
+    }).join("");
+    openModal(`
+    <h3>Unlock Clip Theory</h3>
+    <p>Paid plans are unlimited because rendering happens on your device \u2014 there is no server meter running.</p>
+    <div class="hr"></div>
+    ${rows}
+    <p class="tiny">Bought already? Your key is in the receipt.</p>
+    <div class="modal-actions">
+      <button class="btn ghost" data-act="close">Close</button>
+      <button class="btn" data-act="activate">I have a key</button>
+    </div>`);
+    $$("#modalRoot [data-buy]").forEach((b) => b.addEventListener("click", () => {
+      const id = b.dataset.buy;
+      const link = paymentLink(id);
+      if (!link) {
+        toast("Checkout link not set \u2014 add your Stripe Payment Link in js/config.js", "bad");
+        return;
+      }
+      window.open(link, "_blank", "noopener,noreferrer");
+      toast("Complete checkout, then activate the key from your receipt.");
+    }));
+    $$("#modalRoot [data-act]").forEach((b) => b.addEventListener("click", () => {
+      if (b.dataset.act === "close") closeModal();
+      if (b.dataset.act === "activate") openActivate();
+    }));
+  }
+
+  // js/core/timeline.js
+  var uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+  function defaultStyle() {
+    return {
+      aspect: "9:16",
+      captionStyleId: "bold-pop",
+      captionEnabled: true,
+      captionPosition: "bottom",
+      brand: { primary: "#7c5cff", accent: "#22d3ee", text: "#ffffff", font: "Inter, system-ui, sans-serif" },
+      watermark: false
+    };
+  }
+  function createProject(name = "Untitled project") {
+    return {
+      id: uid(),
+      name,
+      createdAt: Date.now(),
+      media: {},
+      // id -> { id, name, url, duration, width, height, hasAudio }
+      clips: [],
+      // ordered: { id, mediaId, in, out, focus }
+      captions: [],
+      // { id, start, end, text, words? }
+      style: defaultStyle()
+    };
+  }
+  function layout(project) {
+    let t = 0;
+    const out = [];
+    for (const c of project.clips) {
+      const d = Math.max(0, (c.out ?? 0) - (c.in ?? 0));
+      out.push({ ...c, tStart: t, tEnd: t + d, duration: d });
+      t += d;
+    }
+    return out;
+  }
+  function totalDuration(project) {
+    return project.clips.reduce((s, c) => s + Math.max(0, (c.out ?? 0) - (c.in ?? 0)), 0);
+  }
+  function clipAt(project, t) {
+    const clips = layout(project);
+    for (let i = 0; i < clips.length; i++) {
+      if (t >= clips[i].tStart - 1e-6 && t < clips[i].tEnd - 1e-6) return { clip: clips[i], index: i, clips };
+    }
+    return { clip: clips[clips.length - 1] || null, index: clips.length - 1, clips };
+  }
+  function addMedia(project, media) {
+    project.media[media.id] = media;
+    return media;
+  }
+  function addClip(project, mediaId, { in: tin = 0, out: tout } = {}) {
+    const m = project.media[mediaId];
+    if (!m) throw new Error("Unknown media " + mediaId);
+    const clip = { id: uid(), mediaId, in: tin, out: tout ?? m.duration, focus: { x: 0.5, y: 0.5 } };
+    project.clips.push(clip);
+    return clip;
+  }
+  function removeClip(project, clipId) {
+    const i = project.clips.findIndex((c) => c.id === clipId);
+    if (i >= 0) project.clips.splice(i, 1);
+  }
+  function moveClip(project, from, to) {
+    if (from === to || from < 0 || to < 0 || from >= project.clips.length) return;
+    const [c] = project.clips.splice(from, 1);
+    project.clips.splice(Math.max(0, Math.min(to, project.clips.length)), 0, c);
+  }
+  function splitAt(project, t) {
+    const { clip, index } = clipAt(project, t);
+    if (!clip) return null;
+    const local = clip.in + (t - clip.tStart);
+    if (local - clip.in < 0.05 || clip.out - local < 0.05) return null;
+    const right = { ...clip, id: uid(), in: local, out: clip.out, focus: { ...clip.focus } };
+    project.clips[index].out = local;
+    project.clips.splice(index + 1, 0, right);
+    return right;
+  }
+  function trimClip(project, clipId, tin, tout) {
+    const c = project.clips.find((x) => x.id === clipId);
+    if (!c) return;
+    const m = project.media[c.mediaId];
+    const max = m ? m.duration : Infinity;
+    c.in = Math.max(0, Math.min(tin, max - 0.05));
+    c.out = Math.max(c.in + 0.05, Math.min(tout, max));
+  }
+  function mergeClips(project, ids) {
+    const set = new Set(ids);
+    const kept = [];
+    for (const c of project.clips) {
+      if (set.has(c.id) && kept.length && kept[kept.length - 1].mediaId === c.mediaId) {
+        const prev = kept[kept.length - 1];
+        if (Math.abs(prev.out - c.in) < 0.08) {
+          prev.out = c.out;
+          continue;
+        }
+      }
+      kept.push(c);
+    }
+    project.clips = kept;
+  }
+  function snapshot(project) {
+    return JSON.stringify({ clips: project.clips, captions: project.captions, style: project.style, name: project.name });
+  }
+  var ProjectStore = class {
+    constructor(project = createProject()) {
+      this.project = project;
+      this._undo = [];
+      this._redo = [];
+      this._subs = /* @__PURE__ */ new Set();
+    }
+    subscribe(fn) {
+      this._subs.add(fn);
+      return () => this._subs.delete(fn);
+    }
+    emit() {
+      for (const fn of this._subs) fn(this.project);
+    }
+    /** Mutate inside a transaction so it is undoable. */
+    commit(mutator) {
+      const before = snapshot(this.project);
+      const result = mutator(this.project);
+      const after = snapshot(this.project);
+      if (before !== after) {
+        this._undo.push(before);
+        if (this._undo.length > 80) this._undo.shift();
+        this._redo.length = 0;
+        this.emit();
+      }
+      return result;
+    }
+    /**
+     * Like commit(), but consecutive edits with the same `key` inside 700ms collapse
+     * into one undo step. Used for slider drags so trimming does not flood the history.
+     */
+    commitWith(key, mutator) {
+      const before = snapshot(this.project);
+      const result = mutator(this.project);
+      const after = snapshot(this.project);
+      if (before === after) return result;
+      const now = Date.now();
+      const coalesce = this._lastKey === key && now - this._lastAt < 700 && this._undo.length;
+      if (!coalesce) {
+        this._undo.push(before);
+        if (this._undo.length > 80) this._undo.shift();
+      }
+      this._redo.length = 0;
+      this._lastKey = key;
+      this._lastAt = now;
+      this.emit();
+      return result;
+    }
+    undo() {
+      if (!this._undo.length) return false;
+      this._lastKey = null;
+      this._redo.push(snapshot(this.project));
+      this._restore(this._undo.pop());
+      return true;
+    }
+    redo() {
+      if (!this._redo.length) return false;
+      this._lastKey = null;
+      this._undo.push(snapshot(this.project));
+      this._restore(this._redo.pop());
+      return true;
+    }
+    _restore(json) {
+      const s = JSON.parse(json);
+      this.project.clips = s.clips;
+      this.project.captions = s.captions;
+      this.project.style = s.style;
+      this.project.name = s.name;
+      this.emit();
+    }
+    canUndo() {
+      return this._undo.length > 0;
+    }
+    canRedo() {
+      return this._redo.length > 0;
+    }
+  };
+
+  // js/core/presets.js
+  var PLATFORMS = [
+    {
+      id: "tiktok",
+      name: "TikTok",
+      aspect: "9:16",
+      maxDuration: 600,
+      captionLimit: 2200,
+      color: "#25f4ee",
+      note: "Vertical, hook in first 2s, captions on."
+    },
+    {
+      id: "reels",
+      name: "Instagram Reels",
+      aspect: "9:16",
+      maxDuration: 180,
+      captionLimit: 2200,
+      color: "#e1306c",
+      note: "Vertical 9:16, up to 3 min, cover frame matters."
+    },
+    {
+      id: "facebook",
+      name: "Facebook Reels",
+      aspect: "9:16",
+      maxDuration: 90,
+      captionLimit: 2200,
+      color: "#1877f2",
+      note: "Vertical, 90s sweet spot, sound-off viewers."
+    },
+    {
+      id: "shorts",
+      name: "YouTube Shorts",
+      aspect: "9:16",
+      maxDuration: 180,
+      captionLimit: 100,
+      color: "#ff0033",
+      note: "Vertical, title is the caption (100 chars max)."
+    },
+    {
+      id: "x",
+      name: "X",
+      aspect: "1:1",
+      maxDuration: 140,
+      captionLimit: 280,
+      color: "#e7e9ea",
+      note: "Square crops best in feed; 2:20 max."
+    },
+    {
+      id: "linkedin",
+      name: "LinkedIn",
+      aspect: "1:1",
+      maxDuration: 600,
+      captionLimit: 3e3,
+      color: "#0a66c2",
+      note: "Square or vertical; captions required for sound-off."
+    }
+  ];
+  var CAPTION_STYLES = [
+    {
+      id: "bold-pop",
+      name: "Bold Pop",
+      font: "Inter, system-ui, sans-serif",
+      weight: 900,
+      size: 0.062,
+      color: "#ffffff",
+      stroke: "#000000",
+      strokeWidth: 0.012,
+      highlight: "#7c5cff",
+      highlightText: "#ffffff",
+      uppercase: true,
+      lines: 3,
+      pill: false
+    },
+    {
+      id: "clean-white",
+      name: "Clean White",
+      font: "Inter, system-ui, sans-serif",
+      weight: 700,
+      size: 0.052,
+      color: "#ffffff",
+      stroke: "#000000",
+      strokeWidth: 6e-3,
+      highlight: null,
+      highlightText: "#ffffff",
+      uppercase: false,
+      lines: 3,
+      pill: true
+    },
+    {
+      id: "karaoke",
+      name: "Karaoke",
+      font: "Inter, system-ui, sans-serif",
+      weight: 800,
+      size: 0.058,
+      color: "#ffffff",
+      stroke: "#000000",
+      strokeWidth: 0.01,
+      highlight: "#22d3ee",
+      highlightText: "#04121a",
+      uppercase: true,
+      lines: 2,
+      pill: true
+    },
+    {
+      id: "editorial",
+      name: "Editorial",
+      font: "Georgia, serif",
+      weight: 700,
+      size: 0.05,
+      color: "#f8fafc",
+      stroke: "#0b0b12",
+      strokeWidth: 8e-3,
+      highlight: "#facc15",
+      highlightText: "#0b0b12",
+      uppercase: false,
+      lines: 3,
+      pill: false
+    }
+  ];
+  function getCaptionStyle(id) {
+    return CAPTION_STYLES.find((s) => s.id === id) || CAPTION_STYLES[0];
+  }
+  function getPlatform(id) {
+    return PLATFORMS.find((p) => p.id === id) || PLATFORMS[0];
+  }
+  function resolutionFor(aspect, short) {
+    const a = aspect === "16:9" ? [16, 9] : aspect === "1:1" ? [1, 1] : aspect === "4:5" ? [4, 5] : [9, 16];
+    const [aw, ah] = a;
+    if (aw >= ah) return { width: Math.round(short * (aw / ah)), height: short };
+    return { width: short, height: Math.round(short * (ah / aw)) };
+  }
+  var RECIPE_KEY = "cliptheory.recipes.v1";
+  function loadRecipes() {
+    try {
+      return JSON.parse(localStorage.getItem(RECIPE_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  }
+  function saveRecipe(recipe) {
+    const all = loadRecipes();
+    const next = { ...recipe, id: recipe.id || "r" + Date.now().toString(36) };
+    const i = all.findIndex((r) => r.id === next.id);
+    if (i >= 0) all[i] = next;
+    else all.push(next);
+    localStorage.setItem(RECIPE_KEY, JSON.stringify(all));
+    return next;
+  }
+
+  // js/core/captions.js
+  function tcToSeconds(tc) {
+    const s = tc.trim().replace(",", ".");
+    const parts = s.split(":").map(Number);
+    if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+    if (parts.length === 2) return parts[0] * 60 + parts[1];
+    return parts[0] || 0;
+  }
+  function secondsToTc(sec) {
+    const ms = Math.round(sec % 1 * 1e3);
+    const s = Math.floor(sec) % 60;
+    const m = Math.floor(sec / 60) % 60;
+    const h = Math.floor(sec / 3600);
+    const p = (n, w = 2) => String(n).padStart(w, "0");
+    return `${p(h)}:${p(m)}:${p(s)},${p(ms, 3)}`;
+  }
+  function timeWords(text, start, end) {
+    const words = text.trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    const span = Math.max(0.05, end - start);
+    const weights = words.map((w) => Math.max(1, w.replace(/[^\w]/g, "").length));
+    const total = weights.reduce((a, b) => a + b, 0);
+    let t = start;
+    return words.map((w, i) => {
+      const d = weights[i] / total * span;
+      const out = { text: w, start: t, end: t + d };
+      t += d;
+      return out;
+    });
+  }
+  function parseCaptions(text) {
+    const src = (text || "").replace(/\r/g, "").trim();
+    if (!src) return [];
+    const blocks = src.split(/\n{2,}/);
+    const cues = [];
+    for (const block of blocks) {
+      const lines = block.split("\n").filter((l) => l.trim() !== "");
+      if (!lines.length) continue;
+      const timeLineIdx = lines.findIndex((l) => l.includes("-->"));
+      if (timeLineIdx === -1) continue;
+      const [a, b] = lines[timeLineIdx].split("-->");
+      const start = tcToSeconds(a);
+      const end = tcToSeconds((b || "").split(" ")[0]);
+      const body = lines.slice(timeLineIdx + 1).join(" ").replace(/<[^>]+>/g, "").trim();
+      if (!body) continue;
+      cues.push({ id: uid(), start, end: Math.max(end, start + 0.2), text: body, words: timeWords(body, start, Math.max(end, start + 0.2)) });
+    }
+    cues.sort((x, y) => x.start - y.start);
+    return cues;
+  }
+  function toSRT(captions) {
+    return captions.slice().sort((a, b) => a.start - b.start).map((c, i) => `${i + 1}
+${secondsToTc(c.start)} --> ${secondsToTc(c.end)}
+${c.text}
+`).join("\n");
+  }
+  function activeCaption(captions, t) {
+    for (const c of captions) if (t >= c.start && t < c.end) return c;
+    return null;
+  }
+  function wrapWords(ctx, words, maxWidth) {
+    const lines = [];
+    let line = [];
+    let width = 0;
+    const space = ctx.measureText(" ").width;
+    for (const w of words) {
+      const ww = ctx.measureText(w.text).width;
+      if (line.length && width + space + ww > maxWidth) {
+        lines.push(line);
+        line = [];
+        width = 0;
+      }
+      width += (line.length ? space : 0) + ww;
+      line.push(w);
+    }
+    if (line.length) lines.push(line);
+    return lines;
+  }
+  function hexA(hex, alpha) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex || "");
+    if (!m) return hex;
+    const n = parseInt(m[1], 16);
+    return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${alpha})`;
+  }
+  function textOn(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex || "");
+    if (!m) return "#ffffff";
+    const n = parseInt(m[1], 16);
+    const lum = (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255;
+    return lum > 0.62 ? "#0b0b12" : "#ffffff";
+  }
+  function drawCaption(ctx, W, H, project, t) {
+    if (!project.style.captionEnabled) return;
+    const cap = activeCaption(project.captions, t);
+    if (!cap) return;
+    const st = getCaptionStyle(project.style.captionStyleId);
+    const brand = project.style.brand || {};
+    const highlight = brand.primary || st.highlight;
+    const pillColor = brand.accent || "#22d3ee";
+    const textColor = brand.text || st.color;
+    const highlightText = brand.primary ? textOn(brand.primary) : st.highlightText;
+    const size = Math.round(H * st.size);
+    const lineH = Math.round(size * 1.18);
+    ctx.save();
+    ctx.font = `${st.weight} ${size}px ${st.font}`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    const maxWidth = W * 0.84;
+    const words = (cap.words && cap.words.length ? cap.words : timeWords(cap.text, cap.start, cap.end)).map((w) => ({ ...w, text: st.uppercase ? w.text.toUpperCase() : w.text }));
+    let lines = wrapWords(ctx, words, maxWidth);
+    if (lines.length > st.lines) lines = lines.slice(lines.length - st.lines);
+    const blockH = lines.length * lineH;
+    const margin = H * 0.1;
+    const pos = project.style.captionPosition || "bottom";
+    let y = pos === "top" ? margin + lineH / 2 : H - margin - blockH + lineH / 2;
+    for (const line of lines) {
+      const lineWidth = line.reduce((s, w) => s + ctx.measureText(w.text).width, 0) + ctx.measureText(" ").width * (line.length - 1);
+      let x = W / 2 - lineWidth / 2;
+      if (st.pill) {
+        ctx.save();
+        ctx.fillStyle = "rgba(8,8,14,0.55)";
+        const padX = size * 0.5;
+        const padY = size * 0.28;
+        roundRect(ctx, x - padX, y - lineH / 2 - padY * 0.2, lineWidth + padX * 2, lineH + padY, size * 0.3);
+        ctx.fill();
+        ctx.fillStyle = hexA(pillColor, 0.22);
+        ctx.fill();
+        ctx.restore();
+      }
+      for (const w of line) {
+        const ww = ctx.measureText(w.text).width;
+        const isActive = t >= w.start && t < w.end;
+        if (isActive && st.highlight) {
+          ctx.save();
+          ctx.fillStyle = highlight;
+          roundRect(ctx, x - size * 0.1, y - size * 0.62, ww + size * 0.2, size * 1.24, size * 0.22);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.lineWidth = Math.max(2, size * st.strokeWidth);
+        ctx.strokeStyle = st.stroke;
+        ctx.lineJoin = "round";
+        ctx.strokeText(w.text, x + ww / 2, y);
+        ctx.fillStyle = isActive && st.highlight ? highlightText : textColor;
+        ctx.fillText(w.text, x + ww / 2, y);
+        x += ww + ctx.measureText(" ").width;
+      }
+      y += lineH;
+    }
+    ctx.restore();
+  }
+  function roundRect(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  // js/core/scoring.js
+  async function decodeAudio(file) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AC();
+      const buf = await file.arrayBuffer();
+      const audio = await ctx.decodeAudioData(buf.slice(0));
+      ctx.close();
+      return audio;
+    } catch {
+      return null;
+    }
+  }
+  function energyEnvelope(audioBuffer, hop = 0.1) {
+    const ch = audioBuffer.numberOfChannels;
+    const sr = audioBuffer.sampleRate;
+    const len = audioBuffer.length;
+    const hopSamples = Math.max(1, Math.round(sr * hop));
+    const frames = Math.floor(len / hopSamples);
+    const env = new Float32Array(frames);
+    const data = new Float32Array(len);
+    for (let c = 0; c < ch; c++) {
+      const d = audioBuffer.getChannelData(c);
+      for (let i = 0; i < len; i++) data[i] += d[i] / ch;
+    }
+    for (let f = 0; f < frames; f++) {
+      const s = f * hopSamples;
+      let sum = 0;
+      for (let i = 0; i < hopSamples; i++) {
+        const v = data[s + i] || 0;
+        sum += v * v;
+      }
+      env[f] = Math.sqrt(sum / hopSamples);
+    }
+    return { env, hop };
+  }
+  function stats(arr) {
+    let sum = 0, max = 0;
+    for (const v of arr) {
+      sum += v;
+      if (v > max) max = v;
+    }
+    const mean = arr.length ? sum / arr.length : 0;
+    let vsum = 0;
+    for (const v of arr) vsum += (v - mean) ** 2;
+    return { mean, max, std: arr.length ? Math.sqrt(vsum / arr.length) : 0 };
+  }
+  function scoreWindow(envInfo, start, end, sweet = [18, 62]) {
+    const { env, hop } = envInfo;
+    const i0 = Math.max(0, Math.floor(start / hop));
+    const i1 = Math.min(env.length, Math.ceil(end / hop));
+    const slice = env.slice(i0, i1);
+    if (slice.length < 4) return { score: 0, reasons: [] };
+    const s = stats(slice);
+    const peak = s.max || 1e-6;
+    let speechFrames = 0;
+    let peaks = 0;
+    for (let i = 0; i < slice.length; i++) {
+      if (slice[i] > peak * 0.18) speechFrames++;
+      if (i > 0 && i < slice.length - 1 && slice[i] > slice[i - 1] && slice[i] > slice[i + 1] && slice[i] > peak * 0.55) peaks++;
+    }
+    const speechRatio = speechFrames / slice.length;
+    const dynamics = Math.min(1, s.std / (s.mean || 1e-6));
+    const loudness = Math.min(1, s.mean / 0.18);
+    const peakRate = Math.min(1, peaks / Math.max(1, slice.length / 12));
+    const duration = end - start;
+    const [lo, hi] = sweet;
+    const lengthFit = duration >= lo - 0.5 && duration <= hi + 0.5 ? 1 : duration < lo ? 0.55 : 0.7;
+    const parts = [
+      { label: "Speech density", detail: `${Math.round(speechRatio * 100)}% of the window is active speech`, weight: 0.3, value: speechRatio },
+      { label: "Vocal dynamics", detail: `energy variation ${(dynamics * 100).toFixed(0)}% \u2014 variation keeps attention`, weight: 0.22, value: dynamics },
+      { label: "Loudness", detail: `average level ${(loudness * 100).toFixed(0)}% of reference`, weight: 0.16, value: loudness },
+      { label: "Emphasis peaks", detail: `${peaks} emphasis bursts detected`, weight: 0.16, value: peakRate },
+      { label: "Clip length", detail: `${duration.toFixed(0)}s \u2014 ${lengthFit === 1 ? `in the sweet spot (${lo.toFixed(0)}\u2013${hi.toFixed(0)}s)` : duration < lo ? "a little short" : "on the long side"}`, weight: 0.16, value: lengthFit }
+    ];
+    const score = Math.round(parts.reduce((a, p) => a + p.weight * p.value, 0) * 100);
+    return {
+      score,
+      reasons: parts.map((p) => ({ label: p.label, detail: p.detail, weight: p.weight, contribution: Math.round(p.weight * p.value * 100) }))
+    };
+  }
+  function findMoments(envInfo, { duration, count = 5, minLen = 18, maxLen = 60 } = {}) {
+    const total = duration || envInfo.env.length * envInfo.hop;
+    if (!total || total < 2) return [];
+    const lo = Math.min(minLen, Math.max(3, total * 0.5));
+    const hi = Math.min(maxLen, Math.max(lo, total * 0.9));
+    const candidates = [];
+    const step = Math.max(1, lo * 0.5);
+    for (let start = 0; start < total - lo + 1e-6; start += step) {
+      for (const len of [lo, Math.round((lo + hi) / 2), hi]) {
+        const end = Math.min(total, start + len);
+        if (end - start < lo - 1e-6) continue;
+        const { score, reasons } = scoreWindow(envInfo, start, end, [lo, hi]);
+        candidates.push({ start, end, score, reasons });
+      }
+    }
+    candidates.sort((a, b) => b.score - a.score);
+    const picked = [];
+    for (const c of candidates) {
+      if (picked.length >= count) break;
+      if (picked.every((p) => c.end <= p.start + 1 || c.start >= p.end - 1)) picked.push(c);
+    }
+    return picked.sort((a, b) => a.start - b.start);
+  }
+
+  // js/core/reframe.js
+  var clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  function cropRect(srcW, srcH, targetAspect, focus = { x: 0.5, y: 0.5 }) {
+    let cw = srcW;
+    let ch = srcH;
+    if (srcW / srcH > targetAspect) {
+      cw = srcH * targetAspect;
+    } else {
+      ch = srcW / targetAspect;
+    }
+    const fx = clamp(focus.x ?? 0.5, 0, 1);
+    const fy = clamp(focus.y ?? 0.5, 0, 1);
+    const cx = clamp(fx * srcW, cw / 2, srcW - cw / 2);
+    const cy = clamp(fy * srcH, ch / 2, srcH - ch / 2);
+    return { sx: cx - cw / 2, sy: cy - ch / 2, sw: cw, sh: ch };
+  }
+  var MotionTracker = class {
+    constructor(width = 48, height = 27) {
+      this.w = width;
+      this.h = height;
+      this.canvas = document.createElement("canvas");
+      this.canvas.width = width;
+      this.canvas.height = height;
+      this.ctx = this.canvas.getContext("2d", { willReadFrequently: true });
+      this.prev = null;
+      this.focus = { x: 0.5, y: 0.5 };
+      this.smooth = 0.82;
+      this.lastUpdate = 0;
+    }
+    reset() {
+      this.prev = null;
+      this.focus = { x: 0.5, y: 0.5 };
+    }
+    /** Feed a video frame (or any drawable). Returns the smoothed focus point. */
+    update(source, now = performance.now()) {
+      if (now - this.lastUpdate < 33) return this.focus;
+      this.lastUpdate = now;
+      const { w, h, ctx } = this;
+      try {
+        ctx.drawImage(source, 0, 0, w, h);
+      } catch {
+        return this.focus;
+      }
+      const data = ctx.getImageData(0, 0, w, h).data;
+      if (!this.prev) {
+        this.prev = data;
+        return this.focus;
+      }
+      let sx = 0, sy = 0, sw = 0;
+      const prev = this.prev;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4;
+          const lum = data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
+          const plum = prev[i] * 0.299 + prev[i + 1] * 0.587 + prev[i + 2] * 0.114;
+          const d = Math.abs(lum - plum);
+          if (d > 26) {
+            sx += x * d;
+            sy += y * d;
+            sw += d;
+          }
+        }
+      }
+      this.prev = data;
+      if (sw > 800) {
+        const nx = sx / sw / w;
+        const ny = sy / sw / h;
+        const s = this.smooth;
+        this.focus = {
+          x: clamp(this.focus.x * s + nx * (1 - s), 0.15, 0.85),
+          y: clamp(this.focus.y * s + ny * (1 - s), 0.15, 0.85)
+        };
+      }
+      return this.focus;
+    }
+  };
+
+  // js/core/engine.js
+  function pickMime() {
+    const candidates = [
+      "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
+      "video/mp4",
+      "video/webm;codecs=vp9,opus",
+      "video/webm;codecs=vp8,opus",
+      "video/webm"
+    ];
+    if (typeof MediaRecorder === "undefined") return "";
+    for (const m of candidates) {
+      try {
+        if (MediaRecorder.isTypeSupported(m)) return m;
+      } catch {
+      }
+    }
+    return "";
+  }
+  function bitrateFor(short) {
+    if (short >= 2160) return 24e6;
+    if (short >= 1080) return 1e7;
+    return 5e6;
+  }
+  function drawWatermark(ctx, W, H) {
+    const pad = Math.round(W * 0.035);
+    const size = Math.round(H * 0.026);
+    ctx.save();
+    ctx.font = `800 ${size}px Inter, system-ui, sans-serif`;
+    ctx.textBaseline = "middle";
+    const label = "Clip Theory";
+    const tw = ctx.measureText(label).width;
+    const boxW = tw + size * 1.4;
+    const boxH = size * 1.9;
+    const x = W - pad - boxW;
+    const y = H - pad - boxH;
+    ctx.fillStyle = "rgba(8,8,16,0.55)";
+    roundRect(ctx, x, y, boxW, boxH, boxH / 2);
+    ctx.fill();
+    const g = ctx.createLinearGradient(x, y, x + boxW, y);
+    g.addColorStop(0, "#a78bfa");
+    g.addColorStop(1, "#22d3ee");
+    ctx.fillStyle = g;
+    ctx.fillText(label, x + size * 0.7, y + boxH / 2);
+    ctx.restore();
+  }
+  var Player = class {
+    constructor(canvas2, video2) {
+      this.canvas = canvas2;
+      this.ctx = canvas2.getContext("2d");
+      this.video = video2;
+      this.video.playsInline = true;
+      this.video.preload = "auto";
+      this.video.crossOrigin = "anonymous";
+      this.project = null;
+      this.t = 0;
+      this.playing = false;
+      this._clipIdx = -1;
+      this._srcId = null;
+      this._raf = null;
+      this._tick = null;
+      this.onTick = null;
+      this.onEnd = null;
+      this.onStateChange = null;
+      this.watermark = false;
+      this.track = true;
+      this.tracker = new MotionTracker();
+      this.audioCtx = null;
+      this.mediaSource = null;
+      this.gain = null;
+      this._monitorGain = null;
+    }
+    setProject(project) {
+      this.project = project;
+      this._clipIdx = -1;
+      this._srcId = null;
+      this.t = 0;
+      this.tracker.reset();
+      this.draw();
+    }
+    get duration() {
+      return this.project ? totalDuration(this.project) : 0;
+    }
+    _ensureAudio() {
+      if (this.audioCtx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      this.audioCtx = new AC();
+      try {
+        this.mediaSource = this.audioCtx.createMediaElementSource(this.video);
+      } catch {
+        return;
+      }
+      this.gain = this.audioCtx.createGain();
+      this.mediaSource.connect(this.gain);
+      this._monitorGain = this.audioCtx.createGain();
+      this.gain.connect(this._monitorGain);
+      this._monitorGain.connect(this.audioCtx.destination);
+    }
+    /** Create an audio destination for recording (export only). */
+    createRecordingDestination() {
+      this._ensureAudio();
+      if (!this.audioCtx) return null;
+      const dest = this.audioCtx.createMediaStreamDestination();
+      this.gain.connect(dest);
+      return dest;
+    }
+    setMonitoring(on) {
+      if (this._monitorGain) this._monitorGain.gain.value = on ? 1 : 0;
+    }
+    async _cue(clip) {
+      const media = this.project.media[clip.mediaId];
+      if (!media) return false;
+      if (this._srcId !== media.id) {
+        this._srcId = media.id;
+        this.video.src = media.url;
+        this.video.load();
+        await new Promise((res) => {
+          const done = () => {
+            this.video.removeEventListener("loadeddata", done);
+            res();
+          };
+          this.video.addEventListener("loadeddata", done);
+          setTimeout(res, 4e3);
+        });
+        this.tracker.reset();
+      }
+      return true;
+    }
+    async _activate(t, play) {
+      if (!this.project) return;
+      const clips = layout(this.project);
+      if (!clips.length) {
+        this.draw();
+        return;
+      }
+      let idx = clips.findIndex((c) => t < c.tEnd - 1e-6);
+      if (idx === -1) idx = clips.length - 1;
+      const clip = clips[idx];
+      const ok = await this._cue(clip);
+      if (!ok) return;
+      this._clipIdx = idx;
+      const local = clip.in + Math.max(0, Math.min(clip.duration, t - clip.tStart));
+      if (Math.abs(this.video.currentTime - local) > 0.04) {
+        this.video.currentTime = local;
+        await new Promise((res) => {
+          const done = () => {
+            this.video.removeEventListener("seeked", done);
+            res();
+          };
+          this.video.addEventListener("seeked", done);
+          setTimeout(res, 1200);
+        });
+      }
+      if (play) {
+        try {
+          await this.video.play();
+        } catch {
+        }
+      }
+      this.draw();
+    }
+    async seek(t) {
+      this.t = Math.max(0, Math.min(t, this.duration));
+      await this._activate(this.t, false);
+      this.onTick?.(this.t);
+    }
+    async play() {
+      if (!this.project || this.playing || !this.project.clips.length) return;
+      this._ensureAudio();
+      if (this.audioCtx && this.audioCtx.state === "suspended") {
+        try {
+          await this.audioCtx.resume();
+        } catch {
+        }
+      }
+      if (this.t >= this.duration - 0.02) this.t = 0;
+      this.playing = true;
+      this.onStateChange?.(true);
+      await this._activate(this.t, true);
+      this._loop();
+    }
+    pause() {
+      if (!this.playing) return;
+      this.playing = false;
+      try {
+        this.video.pause();
+      } catch {
+      }
+      if (this._raf) cancelAnimationFrame(this._raf);
+      this._raf = null;
+      this.onStateChange?.(false);
+    }
+    toggle() {
+      return this.playing ? this.pause() : this.play();
+    }
+    _loop() {
+      if (!this.playing) return;
+      const clips = layout(this.project);
+      const clip = clips[this._clipIdx];
+      if (!clip) {
+        this.pause();
+        return;
+      }
+      const vt = this.video.currentTime;
+      if (vt >= clip.out - 0.02 || this.video.ended) {
+        const next = clips[this._clipIdx + 1];
+        if (!next) {
+          this.t = this.duration;
+          this.draw();
+          this.pause();
+          this.onEnd?.();
+          return;
+        }
+        this._clipIdx++;
+        this._activate(clips[this._clipIdx].tStart, true);
+      } else {
+        this.t = clip.tStart + Math.max(0, vt - clip.in);
+        this.draw();
+        this.onTick?.(this.t);
+      }
+      this._raf = requestAnimationFrame(() => this._loop());
+    }
+    /** Composite the current frame. */
+    draw() {
+      const ctx = this.ctx;
+      const W = this.canvas.width;
+      const H = this.canvas.height;
+      ctx.fillStyle = "#07070d";
+      ctx.fillRect(0, 0, W, H);
+      if (!this.project) return;
+      const clips = layout(this.project);
+      const clip = clips[this._clipIdx];
+      if (clip && this.video.readyState >= 2) {
+        const vw = this.video.videoWidth || 16;
+        const vh = this.video.videoHeight || 9;
+        let focus = { x: 0.5, y: 0.5 };
+        if (this.track && this.playing) {
+          focus = this.tracker.update(this.video);
+        }
+        const r = cropRect(vw, vh, W / H, focus);
+        try {
+          ctx.drawImage(this.video, r.sx, r.sy, r.sw, r.sh, 0, 0, W, H);
+        } catch {
+        }
+      }
+      drawCaption(ctx, W, H, this.project, this.t);
+      if (this.watermark) drawWatermark(ctx, W, H);
+    }
+  };
+  async function exportVideo(project, opts = {}) {
+    const { resolution = 1080, fps = 30, watermark = false, onProgress, signal } = opts;
+    if (typeof MediaRecorder === "undefined") throw new Error("This browser cannot record video. Try Chrome, Edge, or Safari 16+.");
+    const { width, height } = resolutionFor(project.style.aspect, resolution);
+    const canvas2 = document.createElement("canvas");
+    canvas2.width = width;
+    canvas2.height = height;
+    const video2 = document.createElement("video");
+    video2.muted = false;
+    video2.playsInline = true;
+    video2.preload = "auto";
+    const player2 = new Player(canvas2, video2);
+    player2.watermark = watermark;
+    player2.track = true;
+    player2.setProject(project);
+    const dest = player2.createRecordingDestination();
+    player2.setMonitoring(false);
+    const stream = canvas2.captureStream(fps);
+    if (dest) for (const tr of dest.stream.getAudioTracks()) stream.addTrack(tr);
+    const mime = pickMime();
+    const rec = new MediaRecorder(stream, {
+      ...mime ? { mimeType: mime } : {},
+      videoBitsPerSecond: bitrateFor(resolution),
+      audioBitsPerSecond: 16e4
+    });
+    const chunks = [];
+    rec.ondataavailable = (e) => {
+      if (e.data && e.data.size) chunks.push(e.data);
+    };
+    const stopped = new Promise((res) => {
+      rec.onstop = res;
+    });
+    const total = totalDuration(project);
+    let lastTick = Date.now();
+    player2.onTick = (t) => {
+      lastTick = Date.now();
+      if (onProgress) onProgress(total ? Math.min(1, t / total) : 0);
+    };
+    const aborted = new Promise((_, rej) => {
+      if (signal) signal.addEventListener("abort", () => rej(new Error("Export cancelled")));
+    });
+    let rejectStall;
+    const stalled = new Promise((_, rej) => {
+      rejectStall = rej;
+    });
+    const watchdog = setInterval(() => {
+      if (Date.now() - lastTick > 6e3) {
+        rejectStall(new Error("Playback stalled \u2014 click Export again so the browser allows audio playback."));
+      }
+    }, 1e3);
+    rec.start(500);
+    const ended = new Promise((res) => {
+      player2.onEnd = res;
+    });
+    try {
+      await Promise.race([player2.play().then(() => ended), aborted, stalled]);
+    } catch (err) {
+      clearInterval(watchdog);
+      try {
+        rec.stop();
+      } catch {
+      }
+      player2.pause();
+      throw err;
+    }
+    clearInterval(watchdog);
+    player2.pause();
+    await new Promise((r) => setTimeout(r, 220));
+    rec.stop();
+    await stopped;
+    if (onProgress) onProgress(1);
+    const type = mime || "video/webm";
+    return { blob: new Blob(chunks, { type }), width, height, mime: type, duration: total };
+  }
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 3e4);
+  }
+
+  // js/core/publish.js
+  var PUBLISHERS = /* @__PURE__ */ new Map();
+  var UPLOAD_URLS = {
+    tiktok: "https://www.tiktok.com/upload",
+    reels: "https://www.instagram.com/",
+    facebook: "https://www.facebook.com/reels/create",
+    shorts: "https://studio.youtube.com/",
+    x: "https://x.com/compose/post",
+    linkedin: "https://www.linkedin.com/feed/"
+  };
+  async function nativeShare(file, caption) {
+    const cap = globalThis.Capacitor;
+    if (!cap || typeof cap.isNativePlatform !== "function" || !cap.isNativePlatform()) return null;
+    const Share = cap.Plugins?.Share;
+    const Filesystem = cap.Plugins?.Filesystem;
+    if (!Share || !Filesystem) return null;
+    try {
+      const buf = new Uint8Array(await file.arrayBuffer());
+      let bin = "";
+      for (let i = 0; i < buf.length; i += 32768) bin += String.fromCharCode(...buf.subarray(i, i + 32768));
+      const data = btoa(bin);
+      const { uri } = await Filesystem.writeFile({
+        path: file.name || "clip-theory.webm",
+        data,
+        directory: "CACHE",
+        recursive: true
+      });
+      await Share.share({
+        title: caption ? caption.slice(0, 80) : "Clip Theory clip",
+        text: caption || "",
+        files: [uri],
+        dialogTitle: "Share clip"
+      });
+      return { ok: true, via: "capacitor-share" };
+    } catch (err) {
+      if (err && /cancel/i.test(err.message || "")) return { ok: false, via: "capacitor-share", reason: "cancelled" };
+      return null;
+    }
+  }
+  async function shareToPlatform(file, platformId, caption = "") {
+    const platform = getPlatform(platformId);
+    if (PUBLISHERS.has(platformId)) return PUBLISHERS.get(platformId)(file, caption, platform);
+    const native = await nativeShare(file, caption);
+    if (native) return native;
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({
+          files: [file],
+          title: caption ? caption.slice(0, 80) : "Clip Theory clip",
+          text: caption ? caption.slice(0, platform.captionLimit) : ""
+        });
+        return { ok: true, via: "share-sheet" };
+      } catch (err) {
+        if (err && err.name === "AbortError") return { ok: false, via: "share-sheet", reason: "cancelled" };
+      }
+    }
+    return { ok: false, via: "none", reason: "share-unavailable" };
+  }
+  function openUploader(platformId) {
+    const url = UPLOAD_URLS[platformId];
+    if (!url) return false;
+    window.open(url, "_blank", "noopener,noreferrer");
+    return true;
+  }
+  function validateForPlatform(duration, caption, platformId) {
+    const p = getPlatform(platformId);
+    const issues = [];
+    if (duration > p.maxDuration) {
+      issues.push(`Too long for ${p.name}: ${Math.round(duration)}s (max ${p.maxDuration}s)`);
+    }
+    if (caption && caption.length > p.captionLimit) {
+      issues.push(`Caption is ${caption.length} chars \u2014 ${p.name} allows ${p.captionLimit}`);
+    }
+    return { ok: issues.length === 0, issues, platform: p };
+  }
+
+  // js/editor.js
+  var PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='60'%3E%3Crect width='88' height='60' fill='%2315151f'/%3E%3C/svg%3E";
+  var store = null;
+  var player = null;
+  var canvas = null;
+  var video = null;
+  var selectedClipId = null;
+  var tab = "clip";
+  var chosenRes = 720;
+  var exportBlob = null;
+  var exportMeta = null;
+  var exporting = false;
+  var abortCtl = null;
+  var moments = [];
+  var momentsMediaId = null;
+  var analyzing = false;
+  var seekTimer = null;
+  function initEditor() {
+    canvas = $("#preview");
+    video = $("#playerVideo");
+    store = new ProjectStore(createProject("Untitled project"));
+    player = new Player(canvas, video);
+    player.onTick = onTick;
+    player.onStateChange = onPlayState;
+    player.onEnd = () => onTick(player.duration);
+    player.setProject(store.project);
+    store.subscribe(() => render());
+    sizeCanvas();
+    bindEditor();
+    bindDropzone();
+    bindKeyboard();
+    render();
+  }
+  function selectedClip() {
+    return store.project.clips.find((c) => c.id === selectedClipId) || null;
+  }
+  function currentMedia() {
+    const c = selectedClip();
+    if (c) return store.project.media[c.mediaId] || null;
+    const all = Object.values(store.project.media);
+    return all[0] || null;
+  }
+  function sizeCanvas() {
+    const { width, height } = resolutionFor(store.project.style.aspect, 540);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+  }
+  function clampRes() {
+    const max = ent.plan.limits.maxResolution;
+    if (chosenRes > max) chosenRes = max;
+  }
+  function seekToClip() {
+    const c = selectedClip();
+    if (!c) return;
+    const laid = layout(store.project).find((x) => x.id === c.id);
+    if (laid) player.seek(laid.tStart);
+  }
+  function scheduleSeek() {
+    clearTimeout(seekTimer);
+    seekTimer = setTimeout(() => {
+      player.seek(Math.min(player.t, player.duration));
+    }, 90);
+  }
+  async function loadFiles(fileList) {
+    const files = Array.from(fileList || []).filter(
+      (f) => f.type.startsWith("video/") || /\.(mp4|m4v|mov|webm|mkv|avi)$/i.test(f.name)
+    );
+    if (!files.length) {
+      toast("That doesn't look like a video file.", "bad");
+      return;
+    }
+    go("editor");
+    for (const file of files) {
+      try {
+        const url = URL.createObjectURL(file);
+        const meta = await probe(url);
+        if (!meta.duration || !isFinite(meta.duration)) {
+          toast(`Couldn't read ${file.name} \u2014 try MP4 or WebM.`, "bad");
+          continue;
+        }
+        const media = {
+          id: uid(),
+          name: file.name,
+          url,
+          file,
+          duration: meta.duration,
+          width: meta.width,
+          height: meta.height,
+          thumb: null
+        };
+        addMedia(store.project, media);
+        let clipId = null;
+        store.commit((p) => {
+          clipId = addClip(p, media.id).id;
+        });
+        selectedClipId = clipId;
+        makeThumb(media);
+        toast(`Added ${file.name} \xB7 ${fmtTime(media.duration)}`, "good");
+      } catch (err) {
+        toast(`Couldn't load ${file.name}: ${err.message}`, "bad");
+      }
+    }
+    clampRes();
+    render();
+    seekToClip();
+  }
+  function probe(url) {
+    return new Promise((resolve, reject) => {
+      const v = document.createElement("video");
+      v.preload = "metadata";
+      v.muted = true;
+      let settled = false;
+      const done = () => {
+        if (settled) return;
+        settled = true;
+        const dur = isFinite(v.duration) ? v.duration : 0;
+        resolve({ duration: dur, width: v.videoWidth || 0, height: v.videoHeight || 0 });
+      };
+      v.onloadedmetadata = () => {
+        if (isFinite(v.duration)) {
+          done();
+          return;
+        }
+        v.currentTime = 1e6;
+        v.ontimeupdate = () => {
+          v.ontimeupdate = null;
+          done();
+        };
+        setTimeout(done, 1500);
+      };
+      v.onerror = () => reject(new Error("unsupported format"));
+      v.src = url;
+      setTimeout(() => {
+        if (!settled) reject(new Error("timed out reading metadata"));
+      }, 9e3);
+    });
+  }
+  async function makeThumb(media) {
+    try {
+      const v = document.createElement("video");
+      v.preload = "auto";
+      v.muted = true;
+      v.src = media.url;
+      await new Promise((res) => {
+        v.onloadeddata = res;
+        v.onerror = res;
+        setTimeout(res, 3e3);
+      });
+      v.currentTime = Math.min(1, (media.duration || 2) / 3);
+      await new Promise((res) => {
+        v.onseeked = res;
+        setTimeout(res, 1500);
+      });
+      const c = document.createElement("canvas");
+      c.width = 88;
+      c.height = 60;
+      const ctx = c.getContext("2d");
+      const ar = c.width / c.height;
+      let sw = v.videoWidth || 16;
+      let sh = v.videoHeight || 9;
+      let sx = 0, sy = 0;
+      if (sw / sh > ar) {
+        const nw = sh * ar;
+        sx = (sw - nw) / 2;
+        sw = nw;
+      } else {
+        const nh = sw / ar;
+        sy = (sh - nh) / 2;
+        sh = nh;
+      }
+      ctx.drawImage(v, sx, sy, sw, sh, 0, 0, c.width, c.height);
+      media.thumb = c.toDataURL("image/jpeg", 0.72);
+      renderBin();
+    } catch {
+    }
+  }
+  function render() {
+    sizeCanvas();
+    renderBin();
+    renderTimeline();
+    renderInspector();
+    renderTransport();
+    player.draw();
+    refreshPlanUI();
+  }
+  function renderBin() {
+    const media = Object.values(store.project.media);
+    $("#mediaCount").textContent = String(media.length);
+    const list = $("#binList");
+    if (!media.length) {
+      list.innerHTML = '<p class="tiny">No media yet. Add a video to get started.</p>';
+      return;
+    }
+    const active = selectedClip()?.mediaId || null;
+    list.innerHTML = media.map((m) => `
+    <div class="bin-item${m.id === active ? " active" : ""}" data-id="${m.id}" title="Click to add to the timeline">
+      <img class="bin-thumb" src="${m.thumb || PLACEHOLDER}" alt="">
+      <div class="bin-meta">
+        <div class="bin-name">${esc(m.name)}</div>
+        <div class="bin-dur">${fmtTime(m.duration)} \xB7 ${m.width || "?"}\xD7${m.height || "?"}</div>
+      </div>
+    </div>`).join("");
+    $$("#binList .bin-item").forEach((el) => el.addEventListener("click", () => addClipFromMedia(el.dataset.id)));
+  }
+  function renderTimeline() {
+    const laid = layout(store.project);
+    const tl = $("#timeline");
+    const total = totalDuration(store.project);
+    $("#tlMeta").textContent = laid.length ? `${laid.length} clip${laid.length > 1 ? "s" : ""} \xB7 ${fmtTime(total)}` : "";
+    if (!laid.length) {
+      tl.innerHTML = '<div class="tl-empty">Your timeline is empty \u2014 click a media item on the left to add it.</div>';
+      return;
+    }
+    tl.innerHTML = laid.map((c, i) => {
+      const m = store.project.media[c.mediaId];
+      const w = Math.max(96, Math.min(280, c.duration * 9));
+      return `<div class="tl-clip${c.id === selectedClipId ? " selected" : ""}" draggable="true" data-id="${c.id}" data-i="${i}" style="width:${w}px">
+      <span class="tl-idx">${i + 1}</span>
+      <span class="tl-name">${esc(m ? m.name : "clip")}</span>
+      <span class="tl-dur">${c.duration.toFixed(1)}s</span>
+    </div>`;
+    }).join("");
+    $$("#timeline .tl-clip").forEach((el) => {
+      el.addEventListener("click", () => {
+        selectedClipId = el.dataset.id;
+        seekToClip();
+        render();
+      });
+      el.addEventListener("dragstart", (e) => {
+        e.dataTransfer.setData("text/plain", el.dataset.i);
+        e.dataTransfer.effectAllowed = "move";
+        el.classList.add("dragging");
+      });
+      el.addEventListener("dragend", () => el.classList.remove("dragging"));
+      el.addEventListener("dragover", (e) => e.preventDefault());
+      el.addEventListener("drop", (e) => {
+        e.preventDefault();
+        const from = Number(e.dataTransfer.getData("text/plain"));
+        const to = Number(el.dataset.i);
+        if (!Number.isFinite(from) || from === to) return;
+        store.commit((p) => moveClip(p, from, to));
+        render();
+      });
+    });
+  }
+  function renderInspector() {
+    renderClipPane();
+    renderStylePane();
+    renderCaptionsPane();
+    renderMomentsPane();
+    renderExportPane();
+  }
+  function renderClipPane() {
+    const c = selectedClip();
+    const empty = $("#clipEmpty");
+    const ctrl = $("#clipControls");
+    if (!c) {
+      empty.classList.remove("hidden");
+      ctrl.classList.add("hidden");
+      return;
+    }
+    empty.classList.add("hidden");
+    ctrl.classList.remove("hidden");
+    const m = store.project.media[c.mediaId];
+    const max = m ? m.duration : 1;
+    $("#clipName").textContent = m ? m.name : "\u2014";
+    const inEl = $("#clipIn");
+    const outEl = $("#clipOut");
+    inEl.max = max;
+    outEl.max = max;
+    inEl.value = c.in;
+    outEl.value = c.out;
+    $("#inVal").textContent = c.in.toFixed(2) + "s";
+    $("#outVal").textContent = c.out.toFixed(2) + "s";
+    $("#clipDur").textContent = (c.out - c.in).toFixed(2) + "s";
+    const cap = ent.plan.limits.maxClipSeconds;
+    $("#clipLimit").textContent = cap === Infinity ? "" : `free cap ${cap}s`;
+    $("#focusX").value = c.focus?.x ?? 0.5;
+    $("#focusY").value = c.focus?.y ?? 0.5;
+  }
+  function renderStylePane() {
+    const s = store.project.style;
+    $$("#segAspect button").forEach((b) => b.classList.toggle("active", b.dataset.aspect === s.aspect));
+    $("#selCaptionStyle").value = s.captionStyleId;
+    $$("#segCapPos button").forEach((b) => b.classList.toggle("active", b.dataset.pos === s.captionPosition));
+    $("#chkCaptions").checked = !!s.captionEnabled;
+    $("#colPrimary").value = s.brand.primary;
+    $("#colAccent").value = s.brand.accent;
+    $("#colText").value = s.brand.text;
+    renderRecipes();
+  }
+  function renderRecipes() {
+    const recipes = loadRecipes();
+    const sel = $("#selRecipe");
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">No recipe</option>' + recipes.map((r) => `<option value="${r.id}">${esc(r.name)}</option>`).join("");
+    if (recipes.some((r) => r.id === cur)) sel.value = cur;
+    const lim = ent.plan.limits.recipes;
+    $("#recipeHint").textContent = lim === Infinity ? `${recipes.length} saved recipe${recipes.length === 1 ? "" : "s"}` : `${recipes.length} of ${lim} recipes used on the free plan`;
+  }
+  function renderCaptionsPane() {
+    const caps = store.project.captions;
+    const total = totalDuration(store.project);
+    $("#capCount").textContent = caps.length ? `${caps.length} cue${caps.length === 1 ? "" : "s"} \xB7 ${fmtTime(total)} of timeline` : "No captions yet.";
+  }
+  function renderMomentsPane() {
+    const list = $("#momentsList");
+    const btn = $("#btnAnalyze");
+    if (analyzing) {
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spin"></span> Listening to the audio track\u2026';
+      list.innerHTML = "";
+      return;
+    }
+    btn.disabled = false;
+    btn.textContent = "Analyze audio";
+    if (!moments.length) {
+      list.innerHTML = '<p class="tiny">No analysis yet. Add a video, then hit Analyze.</p>';
+      return;
+    }
+    list.innerHTML = moments.map((m, i) => `
+    <div class="moment" data-i="${i}">
+      <div class="moment-top">
+        <span class="moment-score">${m.score}</span>
+        <span class="moment-time">${fmtTime(m.start)} \u2013 ${fmtTime(m.end)}</span>
+      </div>
+      ${m.reasons.slice(0, 3).map((r) => `<div class="reason"><b>${esc(r.label)}:</b> ${esc(r.detail)}</div>`).join("")}
+      <div class="tiny" style="margin-top:7px;color:var(--accent-2)">\uFF0B Add as clip</div>
+    </div>`).join("");
+    $$("#momentsList .moment").forEach((el) => el.addEventListener("click", () => addMoment(moments[Number(el.dataset.i)])));
+  }
+  function renderExportPane() {
+    const plat = getPlatform($("#selPlatform").value || "tiktok");
+    $("#platformNote").textContent = plat.note;
+    const total = totalDuration(store.project);
+    const caption = $("#expCaption").value;
+    const issues = validateForPlatform(total, caption, plat.id).issues;
+    const capNote = $("#capLimitNote");
+    capNote.textContent = `${caption.length}/${plat.captionLimit} characters` + (issues.length ? ` \xB7 ${issues[0]}` : "");
+    capNote.style.color = issues.length ? "var(--warn)" : "";
+    const maxRes = ent.plan.limits.maxResolution;
+    $$("#segRes button").forEach((b) => {
+      const r = Number(b.dataset.res);
+      const locked = r > maxRes;
+      b.classList.toggle("active", r === chosenRes);
+      b.disabled = locked;
+      b.innerHTML = (r === 2160 ? "4K" : r + "p") + (locked ? " \u{1F512}" : "");
+    });
+    $("#resHint").textContent = maxRes >= 2160 ? "4K available on your plan." : `Your plan exports up to ${maxRes}p \u2014 ${maxRes === 720 ? "Creator" : "Studio"} unlocks more.`;
+    const wm = ent.plan.limits.watermark;
+    $("#exportSummary").textContent = `${plat.aspect} \xB7 ${chosenRes}p \xB7 ${fmtTime(total)}${wm ? " \xB7 watermark" : ""}`;
+    const btn = $("#btnExport");
+    if (exporting) btn.textContent = "Cancel export";
+    else btn.textContent = "Export clip";
+    const allBtn = $("#btnExportAll");
+    if (allBtn) allBtn.innerHTML = `Export for all 6 platforms ${ent.plan.limits.allPlatforms ? "" : '<span class="lock">Paid</span>'}`;
+  }
+  function renderTransport() {
+    const dur = player ? player.duration : 0;
+    $("#tcTotal").textContent = fmtTime(dur);
+    $("#tcNow").textContent = fmtTime(player ? player.t : 0);
+    $("#scrubFill").style.width = dur ? Math.min(100, player.t / dur * 100) + "%" : "0%";
+    $("#btnPlay").textContent = player && player.playing ? "\u275A\u275A" : "\u25B6";
+  }
+  function onTick(t) {
+    const dur = player.duration;
+    $("#tcNow").textContent = fmtTime(t);
+    $("#scrubFill").style.width = dur ? Math.min(100, t / dur * 100) + "%" : "0%";
+  }
+  function onPlayState(playing) {
+    $("#btnPlay").textContent = playing ? "\u275A\u275A" : "\u25B6";
+  }
+  function addClipFromMedia(mediaId) {
+    let clipId = null;
+    store.commit((p) => {
+      clipId = addClip(p, mediaId).id;
+    });
+    selectedClipId = clipId;
+    render();
+    seekToClip();
+  }
+  function addMoment(m) {
+    const media = store.project.media[momentsMediaId] || currentMedia();
+    if (!media) return;
+    store.commit((p) => {
+      const clip = addClip(p, media.id, { in: m.start, out: m.end });
+      selectedClipId = clip.id;
+    });
+    render();
+    seekToClip();
+    toast(`Added moment ${fmtTime(m.start)}\u2013${fmtTime(m.end)} (score ${m.score})`, "good");
+  }
+  function splitAtPlayhead() {
+    if (!store.project.clips.length) return;
+    const right = store.commit((p) => splitAt(p, player.t));
+    if (!right) {
+      toast("Move the playhead inside a clip to split it.", "bad");
+      return;
+    }
+    selectedClipId = right.id;
+    render();
+    toast("Split at " + fmtTime(player.t));
+  }
+  function deleteSelected() {
+    if (!selectedClipId) return;
+    const id = selectedClipId;
+    store.commit((p) => removeClip(p, id));
+    selectedClipId = null;
+    render();
+    scheduleSeek();
+  }
+  function duplicateClip() {
+    const c = selectedClip();
+    if (!c) return;
+    store.commit((p) => {
+      const i = p.clips.findIndex((x) => x.id === c.id);
+      const copy = { ...c, id: uid(), focus: { ...c.focus } };
+      p.clips.splice(i + 1, 0, copy);
+      selectedClipId = copy.id;
+    });
+    render();
+  }
+  function mergeWithNext() {
+    const c = selectedClip();
+    if (!c) return;
+    const i = store.project.clips.findIndex((x) => x.id === c.id);
+    const next = store.project.clips[i + 1];
+    if (!next) {
+      toast("No clip after this one.", "bad");
+      return;
+    }
+    if (next.mediaId !== c.mediaId) {
+      toast("Clips must come from the same file to merge.", "bad");
+      return;
+    }
+    const before = store.project.clips.length;
+    store.commit((p) => mergeClips(p, [c.id, next.id]));
+    if (store.project.clips.length === before) toast("These clips are not contiguous in the source file.", "bad");
+    else toast("Merged");
+    render();
+  }
+  function setTrim(which, value) {
+    const c = selectedClip();
+    if (!c) return;
+    store.commitWith("trim:" + c.id, (p) => {
+      const clip = p.clips.find((x) => x.id === c.id);
+      if (!clip) return;
+      if (which === "in") trimClip(p, c.id, Math.min(value, clip.out - 0.1), clip.out);
+      else trimClip(p, c.id, clip.in, Math.max(value, clip.in + 0.1));
+    });
+    renderTransport();
+    player.draw();
+  }
+  function setFocus(axis, value) {
+    const c = selectedClip();
+    if (!c) return;
+    store.commitWith("focus:" + c.id, (p) => {
+      const clip = p.clips.find((x) => x.id === c.id);
+      if (clip) clip.focus = { ...clip.focus, [axis]: value };
+    });
+    player.draw();
+  }
+  function setStyle(patch) {
+    store.commitWith("style:" + Object.keys(patch)[0], (p) => Object.assign(p.style, patch));
+    render();
+  }
+  function setBrand(key, value) {
+    store.commitWith("brand:" + key, (p) => {
+      p.style.brand[key] = value;
+    });
+    player.draw();
+  }
+  function parseCapText() {
+    const text = $("#capText").value;
+    const cues = parseCaptions(text);
+    if (!cues.length) {
+      toast("No cues found \u2014 is that a valid SRT or VTT file?", "bad");
+      return;
+    }
+    store.commit((p) => {
+      p.captions = cues;
+    });
+    render();
+    toast(`Loaded ${cues.length} caption cues`, "good");
+  }
+  function capsFromScript() {
+    const text = $("#capText").value.trim();
+    if (!text) {
+      toast("Paste a script into the box first.", "bad");
+      return;
+    }
+    if (text.includes("-->")) {
+      parseCapText();
+      return;
+    }
+    const duration = totalDuration(store.project);
+    if (!duration) {
+      toast("Add a clip to the timeline first so captions know how long to be.", "bad");
+      return;
+    }
+    const words = text.split(/\s+/).filter(Boolean);
+    const perCue = 7;
+    const chunks = [];
+    for (let i = 0; i < words.length; i += perCue) chunks.push(words.slice(i, i + perCue));
+    const weights = chunks.map((c) => c.join(" ").length);
+    const totalW = weights.reduce((a, b) => a + b, 0) || 1;
+    let t = 0;
+    const cues = chunks.map((chunk, i) => {
+      const d = weights[i] / totalW * duration;
+      const start = t;
+      const end = t + d;
+      t = end;
+      const body = chunk.join(" ");
+      return { id: uid(), start, end, text: body, words: timeWords(body, start, end) };
+    });
+    store.commit((p) => {
+      p.captions = cues;
+    });
+    render();
+    toast(`${cues.length} cues timed across ${fmtTime(duration)}`, "good");
+  }
+  async function analyzeAudio() {
+    const media = currentMedia();
+    if (!media) {
+      toast("Add a video first.", "bad");
+      return;
+    }
+    if (!media.file) {
+      toast("This media has no local file to analyse.", "bad");
+      return;
+    }
+    analyzing = true;
+    moments = [];
+    renderMomentsPane();
+    try {
+      const audio = await decodeAudio(media.file);
+      if (!audio) {
+        toast("No audio track found in this file.", "bad");
+        analyzing = false;
+        renderMomentsPane();
+        return;
+      }
+      const env = energyEnvelope(audio, 0.1);
+      moments = findMoments(env, { duration: media.duration, count: 5 });
+      momentsMediaId = media.id;
+      if (!moments.length) toast("No clear moments found \u2014 try a longer file.", "bad");
+      else toast(`Found ${moments.length} candidate moments`, "good");
+    } catch (err) {
+      toast("Analysis failed: " + (err.message || err), "bad");
+    }
+    analyzing = false;
+    renderMomentsPane();
+  }
+  function setProgress(v) {
+    const bar = $("#exportProg");
+    bar.classList.remove("hidden");
+    bar.firstElementChild.style.width = Math.round(Math.max(0, Math.min(1, v)) * 100) + "%";
+  }
+  function extFor(mime) {
+    return (mime || "").includes("mp4") ? "mp4" : "webm";
+  }
+  async function doExport() {
+    const p = store.project;
+    if (!p.clips.length) {
+      toast("Add a clip to the timeline first.", "bad");
+      return;
+    }
+    const total = totalDuration(p);
+    const gateExport = ent.can("export");
+    if (!gateExport.ok) return openPaywall(gateExport.reason);
+    const gateLen = ent.can("clipLength", { seconds: total });
+    if (!gateLen.ok) return openPaywall(gateLen.reason);
+    clampRes();
+    const gateRes = ent.can("resolution", { resolution: chosenRes });
+    if (!gateRes.ok) return openPaywall(gateRes.reason);
+    const watermark = ent.plan.limits.watermark;
+    const plat = getPlatform($("#selPlatform").value || "tiktok");
+    exporting = true;
+    abortCtl = new AbortController();
+    exportBlob = null;
+    exportMeta = null;
+    $("#exportResult").classList.add("hidden");
+    $("#exportStatus").textContent = "Rendering on your device \u2014 keep this tab in front\u2026";
+    renderExportPane();
+    setProgress(0);
+    try {
+      const out = await exportVideo(p, {
+        resolution: chosenRes,
+        fps: 30,
+        watermark,
+        onProgress: setProgress,
+        signal: abortCtl.signal
+      });
+      exportBlob = out.blob;
+      exportMeta = { ...out, platformId: plat.id, caption: $("#expCaption").value };
+      ent.consumeExport();
+      const mb = (out.blob.size / 1048576).toFixed(1);
+      $("#exportStatus").textContent = `Done \u2014 ${mb} MB, ${out.width}\xD7${out.height}, ${fmtTime(out.duration)}.`;
+      $("#resultMeta").textContent = `${mb} MB \xB7 ${out.width}\xD7${out.height} \xB7 ${extFor(out.mime).toUpperCase()}${watermark ? " \xB7 watermarked" : ""}`;
+      $("#exportResult").classList.remove("hidden");
+      toast("Export ready", "good");
+    } catch (err) {
+      const msg = err && err.message ? err.message : "Export failed";
+      $("#exportStatus").textContent = msg;
+      if (msg !== "Export cancelled") toast(msg, "bad");
+    }
+    exporting = false;
+    abortCtl = null;
+    $("#exportProg").classList.add("hidden");
+    renderExportPane();
+    refreshPlanUI();
+    document.dispatchEvent(new CustomEvent("planchange"));
+  }
+  function downloadResult() {
+    if (!exportBlob) return;
+    const plat = getPlatform($("#selPlatform").value || "tiktok");
+    downloadBlob(exportBlob, `clip-theory-${plat.id}-${Date.now().toString(36)}.${extFor(exportMeta?.mime)}`);
+  }
+  async function shareResult() {
+    if (!exportBlob) return;
+    const platId = $("#selPlatform").value || "tiktok";
+    const file = new File(
+      [exportBlob],
+      `clip-theory-${platId}.${extFor(exportMeta?.mime)}`,
+      { type: exportBlob.type || "video/webm" }
+    );
+    const res = await shareToPlatform(file, platId, $("#expCaption").value);
+    if (res.ok) {
+      toast("Handed to the share sheet", "good");
+      return;
+    }
+    if (res.reason === "share-unavailable") {
+      downloadResult();
+      openUploader(platId);
+      toast("No share sheet here \u2014 downloaded the file and opened the uploader.");
+      return;
+    }
+    if (res.reason !== "cancelled") toast("Share failed", "bad");
+  }
+  async function exportAll() {
+    const chk = ent.can("allPlatforms");
+    if (!chk.ok) return openPaywall(chk.reason);
+    if (!store.project.clips.length) {
+      toast("Add a clip first.", "bad");
+      return;
+    }
+    if (exporting) return;
+    const p = store.project;
+    const prevAspect = p.style.aspect;
+    const res = Math.min(chosenRes, ent.plan.limits.maxResolution);
+    const results = [];
+    exporting = true;
+    abortCtl = new AbortController();
+    renderExportPane();
+    setProgress(0);
+    for (let i = 0; i < PLATFORMS.length; i++) {
+      const plat = PLATFORMS[i];
+      $("#exportStatus").textContent = `Exporting ${i + 1}/${PLATFORMS.length}: ${plat.name}\u2026`;
+      p.style.aspect = plat.aspect;
+      try {
+        const out = await exportVideo(p, {
+          resolution: res,
+          fps: 30,
+          watermark: false,
+          onProgress: setProgress,
+          signal: abortCtl.signal
+        });
+        results.push({ plat, out });
+      } catch (err) {
+        if (err && err.message === "Export cancelled") break;
+        toast(`${plat.name} failed: ${err.message || err}`, "bad");
+      }
+    }
+    p.style.aspect = prevAspect;
+    exporting = false;
+    abortCtl = null;
+    $("#exportProg").classList.add("hidden");
+    renderExportPane();
+    render();
+    $("#exportStatus").textContent = `Batch done \u2014 ${results.length} file${results.length === 1 ? "" : "s"}.`;
+    if (results.length) showBatchResults(results);
+  }
+  function showBatchResults(results) {
+    const rows = results.map((r, i) => `
+    <div class="plan-row">
+      <div class="pr-main">
+        <h4>${esc(r.plat.name)}</h4>
+        <div class="pr-price">${r.plat.aspect} \xB7 ${(r.out.blob.size / 1048576).toFixed(1)} MB</div>
+      </div>
+      <button class="btn sm" data-dl="${i}">Download</button>
+    </div>`).join("");
+    openModal(`
+    <h3>Six platforms, ready to post</h3>
+    <p>Each file is cropped and sized for its platform. Download them all, or use the share sheet on mobile.</p>
+    <div class="hr"></div>
+    ${rows}
+    <div class="modal-actions"><button class="btn primary" data-act="close">Done</button></div>`);
+    $$("#modalRoot [data-dl]").forEach((b) => b.addEventListener("click", () => {
+      const r = results[Number(b.dataset.dl)];
+      downloadBlob(r.out.blob, `clip-theory-${r.plat.id}.${extFor(r.out.mime)}`);
+    }));
+    $('#modalRoot [data-act="close"]').addEventListener("click", closeModal);
+  }
+  function saveCurrentRecipe() {
+    const recipes = loadRecipes();
+    const chk = ent.can("recipe", { count: recipes.length });
+    if (!chk.ok) return openPaywall(chk.reason);
+    const s = store.project.style;
+    const name = `Recipe ${recipes.length + 1}`;
+    saveRecipe({
+      name,
+      aspect: s.aspect,
+      captionStyleId: s.captionStyleId,
+      captionPosition: s.captionPosition,
+      captionEnabled: s.captionEnabled,
+      brand: { ...s.brand },
+      resolution: chosenRes
+    });
+    renderRecipes();
+    toast(`Saved ${name}`, "good");
+  }
+  function applyRecipe() {
+    const id = $("#selRecipe").value;
+    if (!id) return;
+    const r = loadRecipes().find((x) => x.id === id);
+    if (!r) return;
+    store.commit((p) => {
+      p.style.aspect = r.aspect;
+      p.style.captionStyleId = r.captionStyleId;
+      p.style.captionPosition = r.captionPosition;
+      p.style.captionEnabled = r.captionEnabled;
+      p.style.brand = { ...r.brand };
+    });
+    if (r.resolution) {
+      chosenRes = Math.min(r.resolution, ent.plan.limits.maxResolution);
+    }
+    render();
+    toast(`Applied ${r.name}`, "good");
+  }
+  function bindEditor() {
+    $("#btnAddMedia").addEventListener("click", () => $("#fileInput").click());
+    $("#fileInput").addEventListener("change", (e) => {
+      loadFiles(e.target.files);
+      e.target.value = "";
+    });
+    $("#btnPlay").addEventListener("click", () => player.toggle());
+    $("#btnPrev").addEventListener("click", () => player.seek(Math.max(0, player.t - 1)));
+    $("#btnSplit").addEventListener("click", splitAtPlayhead);
+    $("#scrub").addEventListener("click", (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      const ratio = (e.clientX - r.left) / r.width;
+      player.seek(ratio * player.duration);
+    });
+    $("#btnUndo").addEventListener("click", () => {
+      if (store.undo()) afterUndo();
+    });
+    $("#btnRedo").addEventListener("click", () => {
+      if (store.redo()) afterUndo();
+    });
+    $$("#tabs .tab").forEach((b) => b.addEventListener("click", () => {
+      tab = b.dataset.tab;
+      $$("#tabs .tab").forEach((x) => x.classList.toggle("active", x === b));
+      $$(".tabpane").forEach((p) => p.classList.toggle("hidden", p.dataset.pane !== tab));
+      renderInspector();
+    }));
+    $("#clipIn").addEventListener("input", (e) => setTrim("in", Number(e.target.value)));
+    $("#clipOut").addEventListener("input", (e) => setTrim("out", Number(e.target.value)));
+    $("#clipIn").addEventListener("change", seekToClip);
+    $("#clipOut").addEventListener("change", seekToClip);
+    $("#focusX").addEventListener("input", (e) => setFocus("x", Number(e.target.value)));
+    $("#focusY").addEventListener("input", (e) => setFocus("y", Number(e.target.value)));
+    $("#btnDupClip").addEventListener("click", duplicateClip);
+    $("#btnSplit2").addEventListener("click", splitAtPlayhead);
+    $("#btnMergeClip").addEventListener("click", mergeWithNext);
+    $("#btnDelClip").addEventListener("click", deleteSelected);
+    $$("#segAspect button").forEach((b) => b.addEventListener("click", () => setStyle({ aspect: b.dataset.aspect })));
+    $("#selCaptionStyle").innerHTML = CAPTION_STYLES.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+    $("#selCaptionStyle").addEventListener("change", (e) => setStyle({ captionStyleId: e.target.value }));
+    $$("#segCapPos button").forEach((b) => b.addEventListener("click", () => setStyle({ captionPosition: b.dataset.pos })));
+    $("#chkCaptions").addEventListener("change", (e) => setStyle({ captionEnabled: e.target.checked }));
+    $("#colPrimary").addEventListener("input", (e) => setBrand("primary", e.target.value));
+    $("#colAccent").addEventListener("input", (e) => setBrand("accent", e.target.value));
+    $("#colText").addEventListener("input", (e) => setBrand("text", e.target.value));
+    $("#btnSaveRecipe").addEventListener("click", saveCurrentRecipe);
+    $("#selRecipe").addEventListener("change", applyRecipe);
+    $("#btnParseCaps").addEventListener("click", parseCapText);
+    $("#btnCapsFromScript").addEventListener("click", capsFromScript);
+    $("#btnExportSrt").addEventListener("click", () => {
+      const caps = store.project.captions;
+      if (!caps.length) {
+        toast("No captions to export yet.", "bad");
+        return;
+      }
+      downloadBlob(new Blob([toSRT(caps)], { type: "text/plain" }), "clip-theory-captions.srt");
+      toast("Downloaded .srt", "good");
+    });
+    $("#btnClearCaps").addEventListener("click", () => {
+      store.commit((p) => {
+        p.captions = [];
+      });
+      render();
+      toast("Captions cleared");
+    });
+    $("#btnAnalyze").addEventListener("click", analyzeAudio);
+    $("#selPlatform").innerHTML = PLATFORMS.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join("");
+    $("#selPlatform").addEventListener("change", () => {
+      const plat = getPlatform($("#selPlatform").value);
+      setStyle({ aspect: plat.aspect });
+      renderExportPane();
+    });
+    $("#expCaption").addEventListener("input", renderExportPane);
+    $$("#segRes button").forEach((b) => b.addEventListener("click", () => {
+      const r = Number(b.dataset.res);
+      if (r > ent.plan.limits.maxResolution) {
+        openPaywall(` ${r === 2160 ? "4K" : r + "p"} export needs the ${r > 1080 ? "Studio" : "Creator"} plan.`);
+        return;
+      }
+      chosenRes = r;
+      renderExportPane();
+    }));
+    $("#btnExport").addEventListener("click", () => {
+      if (exporting) {
+        abortCtl?.abort();
+        return;
+      }
+      doExport();
+    });
+    $("#btnDownload").addEventListener("click", downloadResult);
+    $("#btnShare").addEventListener("click", shareResult);
+    $("#btnOpenUploader").addEventListener("click", () => {
+      const ok = openUploader($("#selPlatform").value || "tiktok");
+      if (!ok) toast("No uploader link for that platform.", "bad");
+    });
+    $("#btnExportAll").addEventListener("click", exportAll);
+    document.addEventListener("planchange", () => {
+      clampRes();
+      render();
+    });
+  }
+  function afterUndo() {
+    if (!store.project.clips.some((c) => c.id === selectedClipId)) selectedClipId = null;
+    render();
+    scheduleSeek();
+  }
+  function bindDropzone() {
+    const dz = $("#dropzone");
+    if (dz) {
+      ["dragenter", "dragover"].forEach((ev) => dz.addEventListener(ev, (e) => {
+        e.preventDefault();
+        dz.classList.add("drag");
+      }));
+      ["dragleave", "drop"].forEach((ev) => dz.addEventListener(ev, (e) => {
+        e.preventDefault();
+        dz.classList.remove("drag");
+      }));
+      dz.addEventListener("drop", (e) => {
+        if (e.dataTransfer?.files?.length) loadFiles(e.dataTransfer.files);
+      });
+      dz.addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        $("#fileInput").click();
+      });
+      $("#dzPick").addEventListener("click", (e) => {
+        e.stopPropagation();
+        $("#fileInput").click();
+      });
+      $("#heroStart").addEventListener("click", () => go("editor"));
+    }
+    const editor = $("#view-editor");
+    editor.addEventListener("dragover", (e) => e.preventDefault());
+    editor.addEventListener("drop", (e) => {
+      e.preventDefault();
+      if (e.dataTransfer?.files?.length) loadFiles(e.dataTransfer.files);
+    });
+  }
+  function bindKeyboard() {
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable) return;
+      if ($("#view-editor").classList.contains("hidden")) return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        player.toggle();
+        return;
+      }
+      const k = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && k === "z") {
+        e.preventDefault();
+        if (e.shiftKey ? store.redo() : store.undo()) afterUndo();
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && k === "y") {
+        e.preventDefault();
+        if (store.redo()) afterUndo();
+        return;
+      }
+      if (k === "s") {
+        splitAtPlayhead();
+        return;
+      }
+      if (k === "delete" || k === "backspace") {
+        e.preventDefault();
+        deleteSelected();
+        return;
+      }
+      if (k === "arrowright") {
+        player.seek(Math.min(player.duration, player.t + 1));
+        return;
+      }
+      if (k === "arrowleft") {
+        player.seek(Math.max(0, player.t - 1));
+        return;
+      }
+    });
+  }
+
+  // js/app.js
+  initEditor();
+  refreshPlanUI();
+  renderPricing();
+  document.addEventListener("click", (e) => {
+    const nav = e.target.closest("[data-view]");
+    if (nav) {
+      go(nav.dataset.view);
+      return;
+    }
+    const buy = e.target.closest("[data-plan]");
+    if (buy) {
+      const id = buy.dataset.plan;
+      if (id === "free") go("editor");
+      else openUpgrade(id);
+    }
+  });
+  document.addEventListener("viewchange", (e) => {
+    if (e.detail === "pricing") renderPricing();
+  });
+  document.addEventListener("planchange", () => {
+    refreshPlanUI();
+    renderPricing();
+  });
+  $("#btnUpgrade").addEventListener("click", () => {
+    if (ent.planId === "free") openUpgrade("creator");
+    else openActivate();
+  });
+  function renderPricing() {
+    const grid = $("#pricingGrid");
+    if (!grid) return;
+    const order = ["free", "creator", "studio", "lifetime"];
+    const current = ent.planId;
+    grid.innerHTML = order.map((id) => {
+      const p = PLANS[id];
+      const featured = id === "creator";
+      const price = p.oneTime ? `$${p.price}` : `$${p.price.toFixed(2)}`;
+      const per = p.oneTime ? "once" : "/mo";
+      const alt = p.oneTime ? "No subscription, ever" : p.price ? `or $${p.annual}/yr \u2014 save ${Math.round((1 - p.annual / (p.price * 12)) * 100)}%` : "Free forever \u2014 no card needed";
+      const cta = id === current ? "Current plan" : id === "free" ? "Start free" : `Choose ${p.name}`;
+      const isCurrent = id === current;
+      return `
+      <div class="price-card${featured ? " featured" : ""}">
+        ${featured ? '<span class="badge">Most popular</span>' : ""}
+        <h3>${p.name}</h3>
+        <div class="blurb">${p.blurb}</div>
+        <div class="price"><span class="amt">${price}</span><span class="per">${per}</span></div>
+        <div class="price-alt">${alt}</div>
+        <ul>${p.features.map((f) => `<li>${f}</li>`).join("")}</ul>
+        <button class="btn${featured && !isCurrent ? " primary" : ""}" data-plan="${id}"${isCurrent ? " disabled" : ""}>${cta}</button>
+      </div>`;
+    }).join("");
+    renderFeeNote();
+  }
+  function renderFeeNote() {
+    const note = $("#feeNote");
+    if (!note) return;
+    const creator = PLANS.creator;
+    const adv = annualAdvantage(creator);
+    const perCharge = economics(creator.price);
+    note.innerHTML = `
+    <b>Why the pricing looks like this.</b>
+    Card processing costs us ${(FEES.percent * 100).toFixed(1)}% + $${FEES.fixed.toFixed(2)} per charge
+    (Stripe's 2.9% + $0.30 card fee, plus 0.7% for subscription billing). On a $${creator.price} month that
+    leaves $${perCharge.net.toFixed(2)} before we pay for anything else. Annual plans exist because that
+    $0.30 is charged once a year instead of twelve times: Creator annual is ${adv.discountPct}% cheaper for
+    you ($${adv.savingsForUser.toFixed(2)} saved), saves us $${adv.feesSaved.toFixed(2)} in card fees, and
+    pays us $${adv.annualNet.toFixed(2)} up front \u2014 one payment instead of twelve chances to cancel.
+    No per-minute meter, no expiring credits, no overage.
+    <br><br>
+    The free plan is genuinely useful \u2014 3 exports a month at 720p with every editing tool unlocked \u2014 but it is
+    capped on purpose. We're a small shop, and paid plans are what keep the lights on. If you outgrow it,
+    Creator removes every limit for less than a coffee a week.
+  `;
+  }
+})();
+
+</script>
+</body>
+</html>

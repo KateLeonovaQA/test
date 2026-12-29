@@ -1,0 +1,19 @@
+{
+  "appId": "com.cliptheory.app",
+  "appName": "Clip Theory",
+  "webDir": "../web",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "always",
+    "limitsNavigationsToAppBoundDomains": true
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "Share": {},
+    "Filesystem": {}
+  }
+}

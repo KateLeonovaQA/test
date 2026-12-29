@@ -1,0 +1,24 @@
+{
+  "name": "clip-theory",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Clip Theory \u2014 local-first video clipping (web app + desktop/mobile shells)",
+  "scripts": {
+    "serve": "python3 -m http.server 8080 --directory web",
+    "keys": "node tools/make-key.mjs",
+    "economics": "node tools/make-key.mjs economics",
+    "media": "node tools/make-media.mjs",
+    "bundle": "node tools/bundle.mjs",
+    "package": "node tools/package.mjs",
+    "test": "node tools/smoke-test.mjs",
+    "test:paid": "node tools/smoke-paid.mjs",
+    "test:standalone": "node tools/smoke-standalone.mjs",
+    "test:mobile": "node tools/mobile-shot.mjs",
+    "lovable": "node tools/lovable.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "playwright-core": "^1.49.0"
+  }
+}
