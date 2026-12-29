@@ -63,6 +63,25 @@ current backend, and it is the one thing a competitor can beat us on.
       same canvas, frames pushed as fast as the encoder accepts them, muxed to MP4/WebM.
       Needs a muxer — no dependencies allowed, so a minimal one has to be written or
       vendored. **This is the highest-value next task.**
+
+      **Feasibility already checked** (Chromium 1217, `http://127.0.0.1` — note it is
+      `undefined` on `about:blank`, so test on a real origin):
+      `VideoEncoder.isConfigSupported()` → `avc1.42001f` ✅, `vp8` ✅,
+      `vp09.00.10.08` ✅. `AudioEncoder` is also present.
+
+      Suggested shape, to keep the risk contained:
+      1. Buffer encoded chunks in memory, serialise the container once at the end — the
+         project duration is known up front, so `Duration` can be written immediately and
+         the Segment can use the unknown-size form (`0x01FFFFFFFFFFFFFF`) to avoid a
+         second pass.
+      2. WebM/EBML is the cheaper muxer to hand-write: `TimecodeScale` 1e6 (1 ms),
+         `Tracks` with `CodecID` `V_VP9`/`V_VP8`, then `Cluster`s each opening on a
+         keyframe with `SimpleBlock`s (track 1, int16 relative ms, keyframe flag 0x80).
+      3. Audio is the fiddly part: Opus in WebM needs a 19-byte `OpusHead` as
+         `CodecPrivate`, plus `CodecDelay`/`SeekPreRoll`. Do video-only first, then audio.
+      4. Register it as a backend and **only use it when it succeeds** — keep the
+         `MediaRecorder` path as the fallback for Safari < 17 and any encoder error.
+      5. Memory ceiling: ~8 Mbps × 60 s ≈ 60 MB buffered. Cap or stream above that.
 - [ ] Audio for the WebCodecs path: `AudioEncoder` (opus/aac) from the existing
       `MediaStreamDestination` graph, or offline `OfflineAudioContext` render.
 - [ ] Fall back to `MediaRecorder` when `VideoEncoder` is unavailable (Safari < 17).
