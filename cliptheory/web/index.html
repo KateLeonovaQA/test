@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07070d">
+<title>Clip Theory — clip, caption and publish, entirely on your device</title>
+<meta name="description" content="Clip Theory turns long videos into ready-to-post vertical clips with animated captions, auto-reframe and one-click publishing to TikTok, Instagram, Facebook, YouTube, X and LinkedIn. Everything runs in your browser — nothing is uploaded.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c5cff'/%3E%3Ctext x='16' y='23' font-size='17' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%2308080f'%3E%E2%9C%82%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./css/app.css">
+<link rel="stylesheet" href="./css/extra.css">
+<script src="https://sites.super.betamyninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">✂</span>
+    Clip Theory <small>local-first</small>
+  </div>
+  <nav class="nav">
+    <button data-view="home" class="active">Home</button>
+    <button data-view="editor">Editor</button>
+    <button data-view="pricing">Pricing</button>
+  </nav>
+  <div class="topbar-right">
+    <span class="plan-pill" id="planPill"><span class="dot"></span> Free</span>
+    <button class="btn sm" id="btnUpgrade">Upgrade</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================================ HOME -->
+<section id="view-home">
+  <div class="wrap">
+    <div class="hero">
+      <span class="eyebrow">● Runs 100% on your device</span>
+      <h1>Turn long videos into <span class="grad">scroll-stopping clips</span> — without uploading a thing.</h1>
+      <p class="lead">Clip Theory trims, reframes, captions and publishes vertical clips straight from your browser. No queue, no credits, no cloud bill — your footage never leaves your machine.</p>
+      <div class="hero-cta">
+        <button class="btn primary" id="heroStart">Open the editor</button>
+        <button class="btn" data-view="pricing">See pricing</button>
+      </div>
+    </div>
+
+    <div class="dropzone" id="dropzone">
+      <div class="dz-icon">🎬</div>
+      <h3>Drop a video here to start</h3>
+      <p>MP4, MOV, WebM or MKV — as big as your device can handle. It stays local.</p>
+      <button class="btn primary" id="dzPick">Choose a video</button>
+    </div>
+
+    <div class="trust-row">
+      <span>🔒 Nothing is uploaded</span>
+      <span>⚡ No queue, no render farm</span>
+      <span>💸 No per-minute credits</span>
+      <span>📱 Web, desktop and mobile</span>
+    </div>
+  </div>
+
+  <div class="wrap section">
+    <div class="section-head">
+      <h2>Everything the cloud tools do — <span class="grad">on your own hardware</span></h2>
+      <p>The table stakes are table stakes. We matched them, then made the parts people complain about honest.</p>
+    </div>
+    <div class="grid cols-3">
+      <div class="card">
+        <span class="ico">⚡</span>
+        <span class="tag">Local-first</span>
+        <h4>Zero-upload processing</h4>
+        <p>Your video is decoded, composited and encoded by your own CPU and GPU. Nothing is sent to a server, so a 40-minute file starts exporting the second you click.</p>
+      </div>
+      <div class="card">
+        <span class="ico">🧠</span>
+        <span class="tag">Differentiator</span>
+        <h4>Clip scores you can read</h4>
+        <p>Every suggested moment shows its reasoning — speech density, vocal dynamics, loudness, emphasis peaks and length — instead of an opaque "virality score" you have to trust.</p>
+      </div>
+      <div class="card">
+        <span class="ico">🎯</span>
+        <span class="tag">Smart</span>
+        <h4>Auto-reframe that follows the action</h4>
+        <p>Motion-centroid tracking keeps the moving subject in frame when you go from 16:9 to 9:16. Nudge the focus point yourself any time.</p>
+      </div>
+      <div class="card">
+        <span class="ico">💬</span>
+        <span class="tag">Captions</span>
+        <h4>Word-level animated captions</h4>
+        <p>Four caption styles with per-word highlighting, top or bottom placement, brand colours, SRT/VTT import and export, plus script-to-timed-captions in one click.</p>
+      </div>
+      <div class="card">
+        <span class="ico">🚀</span>
+        <span class="tag">Publish</span>
+        <h4>Six platforms, one pass</h4>
+        <p>TikTok, Instagram Reels, Facebook Reels, YouTube Shorts, X and LinkedIn — each with its real aspect ratio, duration limit and caption limit built in.</p>
+      </div>
+      <div class="card">
+        <span class="ico">🧾</span>
+        <span class="tag">Pricing</span>
+        <h4>Flat, fee-honest pricing</h4>
+        <p>No credit that expires, no per-minute meter. We can charge flat because there is no server bill to pass on to you — and we tell you exactly why annual is cheaper.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap section">
+    <div class="section-head">
+      <h2>Three platforms, <span class="grad">one engine</span></h2>
+      <p>Same project, same shortcuts, same files. Each build gets the perks of the platform it lives on.</p>
+    </div>
+    <div class="grid cols-3">
+      <div class="card">
+        <span class="ico">🌐</span>
+        <h4>Web app</h4>
+        <p>Opens in any modern browser with no install and no account. Processing happens browser-side, so there is nothing to wait in line for — and nothing for us to pay for.</p>
+      </div>
+      <div class="card">
+        <span class="ico">🖥️</span>
+        <h4>Desktop app</h4>
+        <p>A tiny native shell (Tauri) around the same engine: native FFmpeg for exotic codecs, batch queues, watch folders and full offline use.</p>
+      </div>
+      <div class="card">
+        <span class="ico">📱</span>
+        <h4>Mobile app</h4>
+        <p>A native shell (Capacitor) with share-sheet import, camera capture, and export straight into the TikTok, Instagram or Facebook app already on your phone.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap section">
+    <div class="section-head">
+      <h2>How it works</h2>
+      <p>Three steps, no account, no upload bar.</p>
+    </div>
+    <div class="grid cols-3">
+      <div class="card"><span class="tag">01</span><h4>Drop a video</h4><p>Pick a file or drag it onto the page. It loads from your disk into the editor — nothing is transmitted.</p></div>
+      <div class="card"><span class="tag">02</span><h4>Cut, caption, reframe</h4><p>Trim and reorder on the timeline, let the analyzer suggest moments, pick a caption style, choose an aspect ratio.</p></div>
+      <div class="card"><span class="tag">03</span><h4>Export or publish</h4><p>Render at up to 4K, download it, or hand it straight to the platform's share sheet or uploader.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ EDITOR -->
+<section id="view-editor" class="hidden">
+  <div class="wrap editor-shell">
+    <div class="editor-grid">
+
+      <!-- media bin -->
+      <aside class="panel">
+        <div class="panel-head">Media <span class="tiny" id="mediaCount" style="margin-left:auto">0</span></div>
+        <div class="panel-body">
+          <button class="btn sm" id="btnAddMedia" style="width:100%">＋ Add video</button>
+          <div class="hr"></div>
+          <div class="bin-list" id="binList"></div>
+          <p class="tiny" id="binHint" style="margin-top:10px">Click a media item to add it to the timeline. Files never leave this device.</p>
+        </div>
+      </aside>
+
+      <!-- stage -->
+      <div class="stage">
+        <div class="canvas-wrap">
+          <canvas id="preview" width="540" height="960"></canvas>
+        </div>
+
+        <div class="transport">
+          <button class="btn icon" id="btnPlay" title="Play / pause (Space)">▶</button>
+          <button class="btn icon" id="btnPrev" title="Back one second">⏮</button>
+          <div class="timecode"><b id="tcNow">0:00</b> / <span id="tcTotal">0:00</span></div>
+          <div class="scrub" id="scrub"><div class="scrub-fill" id="scrubFill"></div></div>
+          <button class="btn sm" id="btnSplit" title="Split at playhead (S)">Split</button>
+        </div>
+
+        <div class="panel timeline-panel">
+          <div class="panel-head">
+            Timeline
+            <span class="tiny" id="tlMeta" style="margin-left:auto"></span>
+            <button class="btn sm ghost" id="btnUndo" title="Undo (Ctrl+Z)">↶</button>
+            <button class="btn sm ghost" id="btnRedo" title="Redo (Ctrl+Shift+Z)">↷</button>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </div>
+      </div>
+
+      <!-- inspector -->
+      <aside class="panel">
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-tab="clip">Clip</button>
+          <button class="tab" data-tab="style">Style</button>
+          <button class="tab" data-tab="captions">Text</button>
+          <button class="tab" data-tab="moments">Moments</button>
+          <button class="tab" data-tab="export">Export</button>
+        </div>
+        <div class="panel-body">
+
+          <!-- CLIP -->
+          <div class="tabpane" data-pane="clip">
+            <p class="muted" id="clipEmpty">Select a clip in the timeline to trim it, or add media on the left.</p>
+            <div id="clipControls" class="hidden">
+              <div class="field">
+                <label>Source clip</label>
+                <div class="tiny" id="clipName">—</div>
+              </div>
+              <div class="field">
+                <label>In point <span class="tiny" id="inVal"></span></label>
+                <input type="range" id="clipIn" min="0" max="10" step="0.05" value="0">
+              </div>
+              <div class="field">
+                <label>Out point <span class="tiny" id="outVal"></span></label>
+                <input type="range" id="clipOut" min="0" max="10" step="0.05" value="1">
+              </div>
+              <div class="field">
+                <label>Duration</label>
+                <div class="row between"><span class="tiny" id="clipDur"></span><span class="tiny" id="clipLimit"></span></div>
+              </div>
+              <div class="hr"></div>
+              <div class="field">
+                <label>Reframe focus</label>
+                <div class="row"><span class="tiny" style="width:12px">X</span><input type="range" id="focusX" min="0" max="1" step="0.01" value="0.5"></div>
+                <div class="row" style="margin-top:6px"><span class="tiny" style="width:12px">Y</span><input type="range" id="focusY" min="0" max="1" step="0.01" value="0.5"></div>
+              </div>
+              <div class="hr"></div>
+              <div class="row" style="flex-wrap:wrap">
+                <button class="btn sm" id="btnDupClip">Duplicate</button>
+                <button class="btn sm" id="btnSplit2">Split</button>
+                <button class="btn sm" id="btnMergeClip">Merge next</button>
+                <button class="btn sm danger" id="btnDelClip">Delete</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STYLE -->
+          <div class="tabpane hidden" data-pane="style">
+            <div class="field">
+              <label>Aspect ratio</label>
+              <div class="seg" id="segAspect">
+                <button data-aspect="9:16">9:16</button>
+                <button data-aspect="1:1">1:1</button>
+                <button data-aspect="16:9">16:9</button>
+                <button data-aspect="4:5">4:5</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Caption style</label>
+              <select id="selCaptionStyle"></select>
+            </div>
+            <div class="field">
+              <label>Caption position</label>
+              <div class="seg" id="segCapPos">
+                <button data-pos="bottom">Bottom</button>
+                <button data-pos="top">Top</button>
+              </div>
+            </div>
+            <div class="field">
+              <div class="row between">
+                <label style="margin:0">Show captions</label>
+                <input type="checkbox" id="chkCaptions" checked>
+              </div>
+            </div>
+            <div class="hr"></div>
+            <div class="field">
+              <label>Brand colours</label>
+              <div class="row">
+                <input type="color" id="colPrimary" title="Highlight" value="#7c5cff">
+                <input type="color" id="colAccent" title="Caption pill" value="#22d3ee">
+                <input type="color" id="colText" title="Text" value="#ffffff">
+              </div>
+              <p class="tiny" style="margin-top:6px">Highlight · pill · text</p>
+            </div>
+            <div class="hr"></div>
+            <div class="field">
+              <label>Recipes</label>
+              <div class="row">
+                <select id="selRecipe"><option value="">No recipe</option></select>
+                <button class="btn sm" id="btnSaveRecipe">Save</button>
+              </div>
+              <p class="tiny" id="recipeHint" style="margin-top:6px"></p>
+            </div>
+          </div>
+
+          <!-- CAPTIONS -->
+          <div class="tabpane hidden" data-pane="captions">
+            <div class="field">
+              <label>Captions (SRT / VTT / plain script)</label>
+              <textarea id="capText" placeholder="Paste an .srt or .vtt file here, or just paste a script…"></textarea>
+              <div class="row" style="margin-top:8px;flex-wrap:wrap">
+                <button class="btn sm" id="btnParseCaps">Parse SRT/VTT</button>
+                <button class="btn sm" id="btnCapsFromScript">From script</button>
+                <button class="btn sm" id="btnExportSrt">.srt</button>
+                <button class="btn sm ghost" id="btnClearCaps">Clear</button>
+              </div>
+            </div>
+            <p class="tiny" id="capCount">No captions yet.</p>
+            <div class="hr"></div>
+            <p class="muted">Captions are burned into the export and drawn live in the preview. "From script" spreads your text across the whole timeline, word-timed for highlighting.</p>
+          </div>
+
+          <!-- MOMENTS -->
+          <div class="tabpane hidden" data-pane="moments">
+            <p class="muted">Find the strongest moments in the audio track — computed on your device, with the reasoning shown.</p>
+            <button class="btn sm" id="btnAnalyze" style="margin:10px 0;width:100%">Analyze audio</button>
+            <div id="momentsList"></div>
+          </div>
+
+          <!-- EXPORT -->
+          <div class="tabpane hidden" data-pane="export">
+            <div class="field">
+              <label>Platform</label>
+              <select id="selPlatform"></select>
+              <p class="tiny" id="platformNote" style="margin-top:6px"></p>
+            </div>
+            <div class="field">
+              <label>Post caption</label>
+              <textarea id="expCaption" style="min-height:58px" placeholder="Write the caption for this post…"></textarea>
+              <p class="tiny" id="capLimitNote" style="margin-top:6px"></p>
+            </div>
+            <div class="field">
+              <label>Resolution</label>
+              <div class="seg" id="segRes">
+                <button data-res="720">720p</button>
+                <button data-res="1080">1080p</button>
+                <button data-res="2160">4K</button>
+              </div>
+              <p class="tiny" id="resHint" style="margin-top:6px"></p>
+            </div>
+            <div class="hr"></div>
+            <p class="tiny" id="exportSummary" style="margin-bottom:10px"></p>
+            <button class="btn primary" id="btnExport" style="width:100%">Export clip</button>
+            <div class="progress hidden" id="exportProg" style="margin-top:10px"><i></i></div>
+            <p class="tiny" id="exportStatus" style="margin-top:8px"></p>
+            <div id="exportResult" class="hidden" style="margin-top:12px">
+              <div class="hr"></div>
+              <div class="row" style="flex-wrap:wrap">
+                <button class="btn sm" id="btnDownload">Download</button>
+                <button class="btn sm" id="btnShare">Share</button>
+                <button class="btn sm" id="btnOpenUploader">Open uploader</button>
+              </div>
+              <p class="tiny" id="resultMeta" style="margin-top:8px"></p>
+            </div>
+            <div class="hr"></div>
+            <button class="btn sm" id="btnExportAll" style="width:100%">Export for all 6 platforms <span class="lock">Paid</span></button>
+          </div>
+
+        </div>
+      </aside>
+    </div>
+  </div>
+  <video id="playerVideo" class="hidden" playsinline></video>
+</section>
+
+<!-- ============================================================ PRICING -->
+<section id="view-pricing" class="hidden">
+  <div class="wrap section">
+    <div class="section-head">
+      <h2>Flat pricing. <span class="grad">No credits.</span></h2>
+      <p>One price, unlimited exports on paid plans. We can charge flat because your computer does the rendering — there is no server bill to pass on to you.</p>
+    </div>
+    <div class="pricing-grid" id="pricingGrid"></div>
+    <div class="fee-note" id="feeNote"></div>
+
+    <div class="card" style="margin-top:26px">
+      <h4 style="margin-bottom:14px">How we compare</h4>
+      <div style="overflow-x:auto">
+        <table class="cmp">
+          <thead>
+            <tr><th></th><th class="us">Clip Theory</th><th>Typical cloud clipper</th><th>Desktop editor</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Where it renders</td><td class="us">Your device</td><td>Their servers, in a queue</td><td>Your device</td></tr>
+            <tr><td>Price model</td><td class="us">Flat, unlimited on paid</td><td>Per-minute credits that expire</td><td>One-off or subscription</td></tr>
+            <tr><td>Free tier</td><td class="us">3 exports / month, 720p</td><td>Watermarked, 1–3 exports</td><td>Feature-limited</td></tr>
+            <tr><td>Clip scores</td><td class="us">Explained factor by factor</td><td>Opaque "virality score"</td><td>None</td></tr>
+            <tr><td>Captions</td><td class="us">Word-level, editable, 4 styles</td><td>Auto, often hard to fix</td><td>Manual</td></tr>
+            <tr><td>Platforms</td><td class="us">TikTok, Instagram, Facebook, YouTube, X, LinkedIn</td><td>Varies</td><td>Varies</td></tr>
+            <tr><td>Works offline</td><td class="us">Yes</td><td>No</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  Clip Theory — local-first video clipping. Your files stay on your device.
+</footer>
+
+<input type="file" id="fileInput" accept="video/*,.mkv,.mov,.m4v" multiple class="hidden">
+<div id="toast"></div>
+<div id="modalRoot"></div>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

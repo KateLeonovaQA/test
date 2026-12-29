@@ -1,0 +1,14 @@
+{
+  "name": "clip-theory-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Clip Theory desktop shell — Tauri 2 around the shared web engine",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "icons": "tauri icon src-tauri/icons/icon.png"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}

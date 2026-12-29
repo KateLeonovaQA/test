@@ -1,0 +1,155 @@
+/* Clip Theory — editor extras layered on top of app.css */
+
+/* range inputs */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+  margin: 6px 0;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--grad);
+  border: 2px solid #0b0b14;
+  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.18);
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #a78bfa;
+  border: 2px solid #0b0b14;
+  cursor: pointer;
+}
+
+/* checkbox */
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* colour swatches */
+input[type="color"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 34px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="color"]::-webkit-color-swatch-wrapper { padding: 2px; }
+input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 5px; }
+
+/* tighter tabs so five fit in the inspector */
+.tabs .tab { font-size: 10.5px; padding: 11px 2px; letter-spacing: 0.01em; }
+
+/* selected clip in the bin */
+.bin-item.active { border-color: rgba(34, 211, 238, 0.55); background: rgba(34, 211, 238, 0.08); }
+
+/* timeline clip width is set inline; keep the flex behaviour predictable */
+.tl-clip { flex: 0 0 auto; }
+.tl-clip .tl-dur { margin-top: 6px; }
+
+/* comparison table */
+table.cmp {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.8px;
+  min-width: 560px;
+}
+table.cmp th, table.cmp td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  vertical-align: top;
+}
+table.cmp thead th {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+  font-weight: 800;
+  border-bottom-color: var(--border-strong);
+}
+table.cmp td:first-child { color: var(--text); font-weight: 650; }
+table.cmp th.us, table.cmp td.us { color: #ded7ff; background: rgba(124, 92, 255, 0.07); }
+table.cmp tbody tr:last-child td { border-bottom: 0; }
+
+/* modal plan rows */
+.plan-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 9px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.plan-row .pr-main { flex: 1; min-width: 0; }
+.plan-row h4 { margin: 0 0 3px; font-size: 14px; }
+.plan-row .pr-price { font-size: 12.5px; color: var(--muted); font-weight: 650; }
+
+/* small inline spinner for the analyzer */
+.spin {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-top-color: var(--accent-2);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: -1px;
+  margin-right: 6px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* progress bar when hidden keeps layout stable */
+.progress.hidden { display: none !important; }
+
+/* make the preview canvas behave in portrait and landscape */
+#preview { object-fit: contain; }
+
+/* ---------------------------------------------------------------- mobile chrome
+   app.css hides the nav under 680px, which stranded phone users inside the editor
+   with no way back to Home or Pricing. Keep it, as a second row. */
+@media (max-width: 680px) {
+  .topbar { padding: 10px 14px; gap: 10px; flex-wrap: wrap; }
+  .brand small { display: none; }
+  .nav {
+    display: flex;
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-around;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 4px;
+  }
+  .nav button { flex: 1; font-size: 13px; padding: 7px 6px; }
+  .plan-pill { font-size: 11px; padding: 5px 9px; }
+  .topbar-right { gap: 6px; }
+
+  .transport { flex-wrap: wrap; }
+  .transport .scrub { flex: 1 1 100%; order: 5; margin-top: 4px; }
+  .canvas-wrap { min-height: 0; padding: 8px; }
+  #preview { max-height: 46vh; }
+  .tabs .tab { font-size: 10px; padding: 10px 1px; }
+  .modal { padding: 20px; }
+}
