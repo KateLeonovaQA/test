@@ -23,6 +23,9 @@ fs.mkdirSync(DIST, { recursive: true });
 // 1. Rebuild the standalone file first.
 execFileSync(process.execPath, [path.join(ROOT, 'tools/bundle.mjs')], { stdio: 'inherit' });
 
+// 1b. Build the optional Lovable-ready package (standalone + spec + guardrails).
+execFileSync(process.execPath, [path.join(ROOT, 'tools/lovable.mjs')], { stdio: 'inherit' });
+
 // 2. Zip the source tree (exclude build artefacts, deps, and dist itself).
 if (fs.existsSync(ZIP)) fs.rmSync(ZIP);
 const excludes = [
@@ -37,7 +40,10 @@ execFileSync('zip', args, { cwd: ROOT, stdio: 'inherit' });
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0, 16);
 const kb = (f) => (fs.statSync(f).size / 1024).toFixed(0);
 
-const files = ['clip-theory-standalone.html', 'clip-theory-source.zip', 'REBUILD_PROMPT.md'];
+const files = [
+  'clip-theory-standalone.html', 'clip-theory-source.zip', 'REBUILD_PROMPT.md',
+  'clip-theory-lovable.zip', 'lovable/LOVABLE.md',
+];
 const rows = files
   .filter((f) => fs.existsSync(path.join(DIST, f)))
   .map((f) => `| \`${f}\` | ${kb(path.join(DIST, f))} KB | \`${sha(path.join(DIST, f))}\` |`)
@@ -75,6 +81,12 @@ can recreate it from scratch: design tokens, data model, the export pipeline, th
 scoring algorithm, the exact pricing numbers, the paywall gates, the licence-key format,
 and 15 acceptance criteria. Paste it into Lovable / Bolt / Replit / v0 / Cursor / Claude
 Code as the prompt.
+
+**\`clip-theory-lovable.zip\`** (and \`lovable/\`) — the optional package for AI builders
+like Lovable, Bolt, Replit or v0: the built \`index.html\`, the spec, and \`LOVABLE.md\`,
+which tells the builder in plain terms *not* to port the app to React. Upload the two
+files, paste the prompt, and let it build only the marketing shell. Costs ~1–2 credits
+instead of a rebuild. Not needed to run or sell the app.
 
 ## Taking money
 

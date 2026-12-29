@@ -1163,8 +1163,31 @@ table.cmp tbody tr:last-child td { border-bottom: 0; }
       studio_year: "",
       lifetime: ""
     },
+    /**
+     * Optional Stripe promotion code, applied to every checkout.
+     * Leave empty to charge list price.
+     */
+    promoCode: "",
+    /** Shown in the "I have a key" dialog and on the receipt note. */
     supportEmail: ""
   };
+  function cycleFor(planId) {
+    return planId === "lifetime" ? "once" : "month";
+  }
+  function paymentLink(planId, cycle = cycleFor(planId)) {
+    const links = CONFIG.paymentLinks || {};
+    const raw = links[`${planId}_${cycle}`] || links[`${planId}_year`] || links[`${planId}_month`] || links[planId] || "";
+    if (!raw) return "";
+    try {
+      const url = new URL(raw);
+      if (url.protocol !== "https:") return "";
+      if (CONFIG.promoCode) url.searchParams.set("prefilled_promo_code", CONFIG.promoCode);
+      url.searchParams.set("client_reference_id", `${planId}_${cycle}`);
+      return url.toString();
+    } catch {
+      return "";
+    }
+  }
 
   // js/ui.js
   var $ = (sel, root = document) => root.querySelector(sel);
@@ -1294,7 +1317,7 @@ table.cmp tbody tr:last-child td { border-bottom: 0; }
     const ids = ["creator", "studio", "lifetime"];
     const rows = ids.map((id) => {
       const p = PLANS[id];
-      const link = CONFIG.paymentLinks[id + "_month"] || CONFIG.paymentLinks[id + "_year"] || CONFIG.paymentLinks[id] || "";
+      const link = paymentLink(id);
       const price = p.oneTime ? `$${p.price} once` : `$${p.price}/mo \xB7 $${p.annual}/yr`;
       return `
       <div class="plan-row"${id === focusId ? ' style="border-color:rgba(124,92,255,.55)"' : ""}>
@@ -1317,7 +1340,7 @@ table.cmp tbody tr:last-child td { border-bottom: 0; }
     </div>`);
     $$("#modalRoot [data-buy]").forEach((b) => b.addEventListener("click", () => {
       const id = b.dataset.buy;
-      const link = CONFIG.paymentLinks[id + "_month"] || CONFIG.paymentLinks[id + "_year"] || CONFIG.paymentLinks[id] || "";
+      const link = paymentLink(id);
       if (!link) {
         toast("Checkout link not set \u2014 add your Stripe Payment Link in js/config.js", "bad");
         return;

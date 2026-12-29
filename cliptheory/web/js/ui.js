@@ -4,7 +4,7 @@
  */
 
 import { PLANS, Entitlements } from './core/licensing.js';
-import { CONFIG } from './config.js';
+import { paymentLink } from './config.js';
 
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -137,7 +137,7 @@ export function openUpgrade(focusId) {
   const ids = ['creator', 'studio', 'lifetime'];
   const rows = ids.map((id) => {
     const p = PLANS[id];
-    const link = CONFIG.paymentLinks[id + '_month'] || CONFIG.paymentLinks[id + '_year'] || CONFIG.paymentLinks[id] || '';
+    const link = paymentLink(id);
     const price = p.oneTime ? `$${p.price} once` : `$${p.price}/mo · $${p.annual}/yr`;
     return `
       <div class="plan-row"${id === focusId ? ' style="border-color:rgba(124,92,255,.55)"' : ''}>
@@ -162,7 +162,7 @@ export function openUpgrade(focusId) {
 
   $$('#modalRoot [data-buy]').forEach((b) => b.addEventListener('click', () => {
     const id = b.dataset.buy;
-    const link = CONFIG.paymentLinks[id + '_month'] || CONFIG.paymentLinks[id + '_year'] || CONFIG.paymentLinks[id] || '';
+    const link = paymentLink(id);
     if (!link) {
       toast('Checkout link not set — add your Stripe Payment Link in js/config.js', 'bad');
       return;

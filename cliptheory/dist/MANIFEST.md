@@ -4,9 +4,11 @@ Built 2026-12-29. Everything here is self-contained.
 
 | File | Size | sha256 (first 16) |
 | --- | --- | --- |
-| `clip-theory-standalone.html` | 127 KB | `a8f847a4e3924a0e` |
-| `clip-theory-source.zip` | 2193 KB | `47c325e6a2198d4d` |
+| `clip-theory-standalone.html` | 128 KB | `dacc4907014cf116` |
+| `clip-theory-source.zip` | 2202 KB | `8f460596a5122a9d` |
 | `REBUILD_PROMPT.md` | 16 KB | `145f19bbeb2d53d0` |
+| `clip-theory-lovable.zip` | 45 KB | `fc3449aafbc58e50` |
+| `lovable/LOVABLE.md` | 5 KB | `0a99cf6c2f136bea` |
 
 ## Which file do I use?
 
@@ -32,6 +34,12 @@ can recreate it from scratch: design tokens, data model, the export pipeline, th
 scoring algorithm, the exact pricing numbers, the paywall gates, the licence-key format,
 and 15 acceptance criteria. Paste it into Lovable / Bolt / Replit / v0 / Cursor / Claude
 Code as the prompt.
+
+**`clip-theory-lovable.zip`** (and `lovable/`) — the optional package for AI builders
+like Lovable, Bolt, Replit or v0: the built `index.html`, the spec, and `LOVABLE.md`,
+which tells the builder in plain terms *not* to port the app to React. Upload the two
+files, paste the prompt, and let it build only the marketing shell. Costs ~1–2 credits
+instead of a rebuild. Not needed to run or sell the app.
 
 ## Taking money
 

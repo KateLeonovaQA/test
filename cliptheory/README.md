@@ -241,11 +241,19 @@ Produces four files:
 | `dist/clip-theory-standalone.html` | The whole app in one file (127 KB, CSS + JS inlined, no network). Double-click it. Works from `file://`. |
 | `dist/clip-theory-source.zip` | The full source tree — `web/`, `desktop/`, `mobile/`, `tools/`, `docs/`. Unzip and `npm run serve`. |
 | `dist/REBUILD_PROMPT.md` | A complete spec of the app for an AI builder (Lovable, Bolt, Replit, v0, Cursor…). Design tokens, data model, export pipeline, scoring algorithm, exact pricing numbers, paywall gates, key format, 15 acceptance criteria. |
+| `dist/clip-theory-lovable.zip` | Optional builder package: the built `index.html`, the spec, and `LOVABLE.md` — which tells the builder in plain terms *not* to port the app to React. |
 | `dist/MANIFEST.md` | What's in the package, with sizes and checksums. |
 
 The standalone file is the one to hand to a builder app that only accepts a single HTML
 file; the zip is the one to hand to a builder that accepts a repo; `REBUILD_PROMPT.md`
 is the one to paste as the prompt.
+
+**On AI builders (Lovable and friends):** read `docs/LOVABLE.md` first. Lovable's Free
+plan cannot download your own code, its credits are usage-based, and it assumes React +
+Vite — so handing it the source tree invites a rewrite that costs credits and loses the
+zero-build property. The `lovable` package is the cheap path: upload `index.html` and
+`REBUILD_PROMPT.md`, paste the prompt from `LOVABLE.md`, and let it build only the
+marketing shell. Roughly 1–2 credits. The app itself stays in this repo.
 
 `npm run test:standalone` runs 11 assertions against the single-file build (load →
 pricing → import → preview → export → download → paywall) so the bundle can't silently
